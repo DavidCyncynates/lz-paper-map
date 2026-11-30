@@ -45,6 +45,15 @@
       "title": "Photon-Mediated Axino-Bino Scattering Process for the LZ High-Energy Recoil Event",
       "reason": "The paper gives both a virial-halo endothermic benchmark and a boosted-flux benchmark; choosing between the endothermic and boosted primary islands requires human judgment.",
       "sourceUrl": "https://arxiv.org/abs/2611.26274v1"
+    },
+    {
+      "arxivId": "2611.35653",
+      "version": 1,
+      "metadataSha256": "a1cf926588cca874a24a6313e4451c19aaf8694ffece40e5c99bc900ae6ff600",
+      "status": "ambiguous",
+      "title": "High-Energy Nuclear Recoils from $2\\to3$ Dark Matter Scattering",
+      "reason": "Radiative 2-to-3 scattering puts energy into a new massive particle, giving an endothermic threshold while the incident dark matter stays in its ground state. The current endothermic island requires up-scattering to a heavier state and the elastic island excludes energy-changing final states. The candidate contribution is clear, but primary placement needs human review.",
+      "sourceUrl": "https://arxiv.org/abs/2611.35653v1"
     }
   ]
 }

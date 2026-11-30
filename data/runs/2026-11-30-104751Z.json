@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "runId": "9273fb79-8b2c-4037-9b36-742be576381a",
+  "runAt": "2026-11-30T10:47:51Z",
+  "scanWindow": {
+    "previousSuccessfulScan": "2026-11-23T11:09:24Z",
+    "overlapStart": "2026-11-21",
+    "coverageEnd": "2026-11-30",
+    "coverageComplete": true,
+    "note": "Exhaustive public arXiv category searches restored the November 21–22 overlap. Two complete November 23 arXiv announcement snapshots and the current listing resolved the astro-ph.CO count discrepancy."
+  },
+  "discovery": {
+    "inspireDisplayedResults": 176,
+    "inspireNewIds": [
+      "2611.35653",
+      "2611.33787",
+      "2611.34172",
+      "2611.34438",
+      "2611.30638",
+      "2611.29197",
+      "2611.28217"
+    ],
+    "inspireSourceUrl": "https://inspirehep.net/literature?sort=mostrecent&size=100&page=1&q=refersto%3Arecid%3A3199115",
+    "listingSources": 15,
+    "historicalBackfillSources": [
+      {
+        "category": "astro-ph.CO",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.CO&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-21&date-to_date=2026-11-22&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 4,
+        "pageCount": 1,
+        "contentSha256": "e94eae64396b710302d26296182dfa40bf7713885fbab1f583192d05267e8331"
+      },
+      {
+        "category": "astro-ph.HE",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.HE&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-21&date-to_date=2026-11-22&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 2,
+        "pageCount": 1,
+        "contentSha256": "605e24fc10dd2049b42af4016932f2eb1678791d69c1b6771319e753a2fe91db"
+      },
+      {
+        "category": "hep-ex",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ex&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-21&date-to_date=2026-11-22&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 5,
+        "pageCount": 1,
+        "contentSha256": "fe5b3a5bdd15052f3d1cf1ef4df7e5e9283fd44a8e2a77cdd24a0c2fee5d48dd"
+      },
+      {
+        "category": "hep-ph",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ph&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-21&date-to_date=2026-11-22&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 2,
+        "pageCount": 1,
+        "contentSha256": "6ce12c9853c75112e1f0c9d89f96f09af4c59ca93e23bbfcf6e0155861366e0a"
+      },
+      {
+        "category": "hep-th",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-th&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-21&date-to_date=2026-11-22&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 7,
+        "pageCount": 1,
+        "contentSha256": "0c5ee7ee37fdc3b13107cd4859d04d2397284e7e2959ee260fe9a0b544df05f8"
+      }
+    ],
+    "listingReconciliation": {
+      "url": "https://arxiv.org/list/astro-ph.CO/recent?skip=0&show=2000",
+      "contentSha256": "be4d77528d4959e224fd18cb6371c1c57acb7b69561fba1a7c1dd21cb275840b",
+      "claimedOccurrences": 141,
+      "visibleUniqueIds": 140,
+      "historicalBatchIdsSha256": "dc35ca3d4f7bbb89597a5d45711574900530879e3f79474de9b1e75dd41c689a",
+      "restoredId": "2611.27265",
+      "note": "The two complete November 23 batches agree on all 12 IDs. The current November 23 group displays the other 11, and the one omitted ID appears in the November 24 group. All dated counts reconcile across the three snapshots."
+    },
+    "targetedSearches": 11,
+    "rotatingAuthorCatchups": 8,
+    "candidateCount": 10
+  },
+  "added": [
+    {
+      "id": "2611.16553",
+      "version": 2,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Version 2 identifies up-scattering as the viable explanation in the analyzed B–L model and quantifies why its down-scattering branch falls short. The fit develops a candidate explanation and applies the published LEP bound.",
+      "url": "https://arxiv.org/abs/2611.16553v2"
+    },
+    {
+      "id": "2611.29197",
+      "version": 1,
+      "primaryIsland": "comparisons",
+      "contribution": "bound-reassessment",
+      "assessment": "The central calculation tests the robustness of published LZ limits to halo assumptions across elastic searches and the inelastic event interpretation. It estimates systematic shifts from count ratios.",
+      "url": "https://arxiv.org/abs/2611.29197v1"
+    },
+    {
+      "id": "2611.30638",
+      "version": 1,
+      "primaryIsland": "neutrino",
+      "contribution": "new-bound",
+      "assessment": "An independent combined COHERENT fit adds empirical constraints on response shape and normalization. A dedicated calculation applies the fitted cross section to the 248 keV xenon window, without deriving an event-rate limit.",
+      "url": "https://arxiv.org/abs/2611.30638v1"
+    },
+    {
+      "id": "2611.33787",
+      "version": 1,
+      "primaryIsland": "electroweak",
+      "contribution": "candidate",
+      "assessment": "The central calculation derives the neutral Higgsino splitting and develops its relic history. Elastic benchmarks are secondary, and direct-detection and solar comparisons apply existing constraints.",
+      "url": "https://arxiv.org/abs/2611.33787v1"
+    },
+    {
+      "id": "2611.34438",
+      "version": 1,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Loop-induced scalar-to-vector up-scattering provides the event explanation. The predicted sideband and comparisons with existing searches do not establish an independent empirical exclusion.",
+      "url": "https://arxiv.org/abs/2611.34438v1"
+    }
+  ],
+  "revised": [],
+  "ambiguous": [
+    {
+      "id": "2611.35653",
+      "version": 1,
+      "reason": "Radiative 2-to-3 scattering puts energy into a new massive particle, giving an endothermic threshold while the incident dark matter stays in its ground state. The current endothermic island requires up-scattering to a heavier state and the elastic island excludes energy-changing final states. The candidate contribution is clear, but primary placement needs human review.",
+      "url": "https://arxiv.org/abs/2611.35653v1"
+    }
+  ],
+  "excluded": {
+    "count": 4,
+    "ids": [
+      "2601.00436v3",
+      "2611.28211v1",
+      "2611.28217v1",
+      "2611.34172v1"
+    ]
+  },
+  "citationReconciliation": {
+    "coverageComplete": true,
+    "publicEdgeCount": 4791,
+    "missingSnapshotIds": [],
+    "staleSnapshotIds": [],
+    "evidence": [
+      {
+        "id": "2611.16553",
+        "version": 2,
+        "completeReferenceCount": 137,
+        "mappedCitationCount": 104,
+        "refsSha256": "fe708b975ec29bf4f0e562afa306a385daf0793e945e425a2a8a421952ece48d",
+        "url": "https://arxiv.org/html/2611.16553v2"
+      },
+      {
+        "id": "2611.29197",
+        "version": 1,
+        "completeReferenceCount": 6,
+        "mappedCitationCount": 5,
+        "refsSha256": "7f6ebaf7ddc57f3236135ccdde51cecda7cb7442e012d80087b0cee5b4cd27bc",
+        "url": "https://arxiv.org/html/2611.29197v1"
+      },
+      {
+        "id": "2611.30638",
+        "version": 1,
+        "completeReferenceCount": 93,
+        "mappedCitationCount": 1,
+        "refsSha256": "39a05b618fe78c910f73409a782831e070bed405656f3a82ec4c9f33ec0e79b4",
+        "url": "https://arxiv.org/html/2611.30638v1"
+      },
+      {
+        "id": "2611.33787",
+        "version": 1,
+        "completeReferenceCount": 46,
+        "mappedCitationCount": 18,
+        "refsSha256": "a3ee206100932631f952ec117140818c4cb4edfde9d8cacdfbbaada8ad279ad0",
+        "url": "https://arxiv.org/html/2611.33787v1"
+      },
+      {
+        "id": "2611.34438",
+        "version": 1,
+        "completeReferenceCount": 68,
+        "mappedCitationCount": 16,
+        "refsSha256": "e064037e85fd0afec0aa657cde649c70e0d0be0b62dea7d2a068bda3e1f56fe2",
+        "url": "https://arxiv.org/html/2611.34438v1"
+      }
+    ],
+    "correction": {
+      "id": "2609.06640",
+      "version": 1,
+      "mappedCitationCount": 19,
+      "refsSha256": "e51bbc6a3c7632e568a512c8c017bad17a3a07af881fb0c4c5c469f3af9a1117",
+      "url": "https://arxiv.org/html/2609.06640v1",
+      "note": "Derive this record's edges from its cataloged v1. The v2 bibliography had supplied six extra edges while v2 was pending human review."
+    }
+  },
+  "changes": {
+    "addedPaperIds": [
+      "2611.16553",
+      "2611.29197",
+      "2611.30638",
+      "2611.33787",
+      "2611.34438"
+    ],
+    "revisedPaperIds": [],
+    "candidateLogIds": [
+      "2611.35653"
+    ],
+    "correctedCitationSourceIds": [
+      "2609.06640"
+    ]
+  },
+  "validation": {
+    "catalogValidator": "passed: 150 papers and 9 islands",
+    "generatedArtifacts": "passed: catalog index and both map layouts",
+    "maintenanceTests": "passed: 118",
+    "catalogIndexTests": "passed: 6",
+    "layoutTests": "passed: 16",
+    "layoutArtifactTests": "passed: 5",
+    "mapCameraTests": "passed: 12",
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "searchArtifacts": "passed"
+  },
+  "judgmentCalls": [
+    "The previously queued 2611.16553v1 stays in the review history. Its v2 gives a clear result in favor of the endothermic branch and is proposed at rank 145.",
+    "The halo paper reassesses published limits. The CEvNS paper independently constrains the recoil response with a joint COHERENT fit and applies it to the LZ window.",
+    "The radiative 2-to-3 mechanism needs review because the ground-state dark particle produces an additional massive scalar, rather than up-scattering into a heavier dark state."
+  ]
+}

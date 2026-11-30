@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "taxonomyRevision": "2026-10-08",
   "title": "LZ high-recoil literature landscape",
-  "updatedAt": "2026-11-23",
-  "lastSuccessfulScan": "2026-11-23T11:09:24Z",
+  "updatedAt": "2026-11-30",
+  "lastSuccessfulScan": "2026-11-30T10:47:51Z",
   "event": {
     "energyKev": 248,
     "statisticalUncertaintyKev": 23,
@@ -13,7 +13,7 @@
   },
   "citationData": {
     "source": "arXiv reference lists",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "scope": "Citations between papers in this map",
     "note": "References to the official LZ preprint are normalized to arXiv:2609.02823."
   },
@@ -1107,8 +1107,7 @@
         "2609.01475", "2609.01504", "2609.01583", "2609.01590", "2609.01592",
         "2609.01892", "2609.02505", "2609.02608", "2609.02775", "2609.02807",
         "2609.02823", "2609.02868", "2609.02994", "2609.04144", "2609.04163",
-        "2609.04175", "2609.04181", "2609.04185", "2609.04186", "2609.04673",
-        "2609.05204", "2609.07225", "2609.07807", "2609.07811", "2609.26570"
+        "2609.04175", "2609.04181", "2609.04185", "2609.04186"
       ]
     },
     {
@@ -6513,6 +6512,196 @@
       "y": 38.37,
       "cites": [
         "2609.02775", "2609.02823", "2609.04186", "2609.06760"
+      ]
+    },
+    {
+      "id": "2611.16553",
+      "layoutRank": 145,
+      "arxivId": "2611.16553",
+      "arxivVersion": 2,
+      "title": "Inelastic Scalar Dark Matter in a Gauged $U(1)_{B-L}$ Model and its LZ Phenomenology",
+      "authors": [
+        "Changjie Dai",
+        "Linyun He",
+        "Yonghua Wang",
+        "Wei Chao"
+      ],
+      "published": "2026-11-12",
+      "updated": "2026-11-26",
+      "url": "https://arxiv.org/abs/2611.16553",
+      "role": "explanation",
+      "contribution": "candidate",
+      "primaryIsland": "endothermic",
+      "islands": ["endothermic"],
+      "tags": [
+        "inelastic scalar dark matter",
+        "B–L portal",
+        "heavy-state lifetime",
+        "Large Magellanic Cloud",
+        "thermal relic"
+      ],
+      "summary": "A gauged B–L model splits a scalar into two states. The authors fit the candidate with up-scattering of the lighter state and find that the lifetime needed for down-scattering suppresses the competing recoil rate in this model.",
+      "takeaway": "The fit favors up-scattering for mass splittings of roughly 376–497 keV, with the high-speed halo population affecting the preferred range.",
+      "x": 45.29,
+      "y": 35.68,
+      "cites": [
+        "2609.01475", "2609.01504", "2609.01583", "2609.01590", "2609.01892",
+        "2609.02505", "2609.02608", "2609.02807", "2609.02823", "2609.02868",
+        "2609.02994", "2609.04144", "2609.04163", "2609.04186", "2609.04673",
+        "2609.05204", "2609.06153", "2609.06171", "2609.06571", "2609.06640",
+        "2609.06750", "2609.06756", "2609.06825", "2609.06890", "2609.06909",
+        "2609.07138", "2609.07225", "2609.07451", "2609.07742", "2609.07800",
+        "2609.07807", "2609.07811", "2609.08893", "2609.08993", "2609.09015",
+        "2609.09107", "2609.09136", "2609.09138", "2609.09385", "2609.10453",
+        "2609.10491", "2609.10636", "2609.10827", "2609.11241", "2609.11600",
+        "2609.11833", "2609.13038", "2609.13130", "2609.15027", "2609.15118",
+        "2609.15600", "2609.15634", "2609.15714", "2609.15742", "2609.15985",
+        "2609.17196", "2609.17412", "2609.17935", "2609.18564", "2609.21011",
+        "2609.21823", "2609.22063", "2609.22739", "2609.23096", "2609.23477",
+        "2609.23691", "2609.24982", "2609.24988", "2609.25114", "2609.25723",
+        "2609.26570", "2609.28129", "2609.28218", "2609.28415", "2609.28616",
+        "2609.28740", "2609.28819", "2609.32435", "2609.33869", "2609.34230",
+        "2609.35650", "2609.36814", "2609.37545", "2609.37561", "2609.40234",
+        "2610.00226", "2610.00645", "2610.01613", "2610.05893", "2610.06756",
+        "2610.08648", "2610.09516", "2610.09753", "2610.12443", "2610.13930",
+        "2610.14178", "2610.14188", "2610.15557", "2610.18234", "2610.18974",
+        "2610.25423", "2610.28731", "2610.29335", "2611.01158"
+      ]
+    },
+    {
+      "id": "2611.29197",
+      "layoutRank": 146,
+      "arxivId": "2611.29197",
+      "arxivVersion": 1,
+      "title": "Quantifying the Impact of Galactic Dark Matter Halo Models on LZ Results",
+      "authors": [
+        "Jialiang Shao",
+        "Andrea Addazi",
+        "Xinran Wang",
+        "Guanwen Fang",
+        "Yi-Fu Cai"
+      ],
+      "published": "2026-11-22",
+      "updated": "2026-11-22",
+      "url": "https://arxiv.org/abs/2611.29197",
+      "role": "diagnostic",
+      "contribution": "bound-reassessment",
+      "primaryIsland": "comparisons",
+      "islands": ["comparisons"],
+      "tags": [
+        "halo modeling",
+        "velocity anisotropy",
+        "escape speed",
+        "Higgsino",
+        "limit robustness"
+      ],
+      "summary": "The authors rescale published LZ scattering limits across Galactic halo models and calculate how the high-speed tail affects the inelastic interpretation of the 248 keV event.",
+      "takeaway": "Some anisotropic models extend the accessible mass splitting, while consistency at the fixed Higgsino cross section remains unresolved.",
+      "x": 75.0,
+      "y": 88.29,
+      "cites": ["2609.01583", "2609.01892", "2609.02775", "2609.02823", "2610.21041"]
+    },
+    {
+      "id": "2611.30638",
+      "layoutRank": 147,
+      "arxivId": "2611.30638",
+      "arxivVersion": 1,
+      "title": "Towards a Global CE$\\nu$NS Picture",
+      "authors": [
+        "Heerak Banerjee",
+        "Philipp Eller"
+      ],
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "url": "https://arxiv.org/abs/2611.30638",
+      "role": "diagnostic",
+      "contribution": "new-bound",
+      "primaryIsland": "neutrino",
+      "islands": ["neutrino"],
+      "tags": [
+        "coherent neutrino scattering",
+        "COHERENT",
+        "nuclear response",
+        "xenon",
+        "background diagnosis"
+      ],
+      "summary": "A joint fit to COHERENT cesium iodide and liquid argon data constrains the coherent neutrino scattering response. The study applies the fitted response to the LZ candidate's xenon recoil window.",
+      "takeaway": "The xenon cross section is strongly suppressed by loss of coherence. Turning it into a background rate requires an incident neutrino flux.",
+      "x": 14.18,
+      "y": 82.01,
+      "cites": ["2609.02823"]
+    },
+    {
+      "id": "2611.33787",
+      "layoutRank": 148,
+      "arxivId": "2611.33787",
+      "arxivVersion": 1,
+      "title": "Higgsino dark matter explanation of LZ high-recoil event from deflected AMSB with $U(1)_X$ generated $\\mu$ term",
+      "authors": [
+        "Ke-Lin Li",
+        "Fei Wang"
+      ],
+      "published": "2026-11-25",
+      "updated": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.33787",
+      "role": "explanation",
+      "contribution": "candidate",
+      "primaryIsland": "electroweak",
+      "islands": ["electroweak"],
+      "tags": [
+        "Higgsino",
+        "supersymmetry",
+        "anomaly mediation",
+        "late messenger decay",
+        "elastic alternative"
+      ],
+      "summary": "The paper develops a split-Higgsino explanation in a supersymmetric model with deflected anomaly mediation. It also gives elastic bino and singlino benchmarks in the same framework.",
+      "takeaway": "Late messenger decays can change the predicted Higgsino abundance, and recoil spectra away from the candidate can distinguish the two scattering branches.",
+      "x": 83.25,
+      "y": 20.58,
+      "cites": [
+        "2609.01504", "2609.01583", "2609.01590", "2609.01892", "2609.02775",
+        "2609.02823", "2609.04163", "2609.04175", "2609.07807", "2609.07811",
+        "2609.08712", "2609.09385", "2609.13130", "2609.14799", "2609.21823",
+        "2609.24988", "2609.40234", "2610.03692"
+      ]
+    },
+    {
+      "id": "2611.34438",
+      "layoutRank": 149,
+      "arxivId": "2611.34438",
+      "arxivVersion": 1,
+      "title": "Lighting up LZ with Loopy Transitions in a leptophilic Dark Sector",
+      "authors": [
+        "Simone Biondini",
+        "Clara Hofheinz",
+        "Stefan Melchin",
+        "Lorenzo Tiberi",
+        "Stefan Vogl"
+      ],
+      "published": "2026-11-25",
+      "updated": "2026-11-25",
+      "url": "https://arxiv.org/abs/2611.34438",
+      "role": "explanation",
+      "contribution": "candidate",
+      "primaryIsland": "endothermic",
+      "islands": ["endothermic"],
+      "tags": [
+        "leptophilic portal",
+        "scalar–vector transition",
+        "photon exchange",
+        "thermal relic",
+        "LZ sidebands"
+      ],
+      "summary": "In a leptophilic dark sector, a loop-induced photon coupling lets a lighter scalar scatter into a heavier vector on xenon. The authors calculate a high-recoil spectrum and candidate-scale event rate.",
+      "takeaway": "The transition can favor events around 248 keV while suppressing the higher-energy sideband. The rate is sensitive to the Galactic velocity distribution.",
+      "x": 53.47,
+      "y": 30.5,
+      "cites": [
+        "2609.01475", "2609.01504", "2609.01583", "2609.02608", "2609.02775",
+        "2609.02823", "2609.04175", "2609.04181", "2609.06153", "2609.06571",
+        "2609.09107", "2609.10453", "2609.11833", "2609.14799", "2609.36184",
+        "2610.28731"
       ]
     }
   ]
