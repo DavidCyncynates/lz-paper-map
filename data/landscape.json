@@ -6703,6 +6703,46 @@
         "2609.09107", "2609.10453", "2609.11833", "2609.14799", "2609.36184",
         "2610.28731"
       ]
+    },
+    {
+      "id": "2611.35653",
+      "layoutRank": 150,
+      "arxivId": "2611.35653",
+      "arxivVersion": 1,
+      "title": "High-Energy Nuclear Recoils from $2\\to3$ Dark Matter Scattering",
+      "authors": [
+        "Rundong Fang",
+        "Ji-Heng Guo",
+        "Ming Li",
+        "Jia Liu",
+        "Xiao-Ping Wang"
+      ],
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "url": "https://arxiv.org/abs/2611.35653",
+      "role": "explanation",
+      "contribution": "candidate",
+      "primaryIsland": "endothermic",
+      "islands": ["endothermic"],
+      "tags": [
+        "radiative scattering",
+        "2-to-3 scattering",
+        "scalar emission",
+        "endothermic threshold",
+        "recoil endpoints",
+        "LZ sidebands"
+      ],
+      "summary": "Halo dark matter can recoil against xenon while producing an additional massive scalar. The energy needed to produce the scalar creates an endothermic threshold even though the dark matter stays in its ground state.",
+      "takeaway": "The kinematic endpoints match those of ordinary endothermic up-scattering for the same energy cost. The different spectral shape and sideband rates could distinguish the mechanisms.",
+      "x": 90.66,
+      "y": 51.67,
+      "cites": [
+        "2609.01475", "2609.01504", "2609.01583", "2609.01590", "2609.02608",
+        "2609.02775", "2609.02823", "2609.04673", "2609.05204", "2609.05291",
+        "2609.06153", "2609.06571", "2609.06756", "2609.06890", "2609.07225",
+        "2609.07800", "2609.08893", "2609.08993", "2609.09015", "2609.13038",
+        "2609.15742", "2609.17412", "2609.35650", "2611.22890"
+      ]
     }
   ]
 }

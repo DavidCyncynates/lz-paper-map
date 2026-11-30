@@ -112,17 +112,18 @@
       "contribution": "candidate",
       "assessment": "Loop-induced scalar-to-vector up-scattering provides the event explanation. The predicted sideband and comparisons with existing searches do not establish an independent empirical exclusion.",
       "url": "https://arxiv.org/abs/2611.34438v1"
-    }
-  ],
-  "revised": [],
-  "ambiguous": [
+    },
     {
       "id": "2611.35653",
       "version": 1,
-      "reason": "Radiative 2-to-3 scattering puts energy into a new massive particle, giving an endothermic threshold while the incident dark matter stays in its ground state. The current endothermic island requires up-scattering to a heavier state and the elastic island excludes energy-changing final states. The candidate contribution is clear, but primary placement needs human review.",
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Radiative emission creates an endothermic threshold and matches ordinary up-scattering recoil endpoints at the same energy cost. Place it beside those papers because readers comparing endothermic recoil kinematics are most likely to find it there. Its mechanism is distinguished by the three-body spectrum. It proposes a signal and predicts sidebands.",
       "url": "https://arxiv.org/abs/2611.35653v1"
     }
   ],
+  "revised": [],
+  "ambiguous": [],
   "excluded": {
     "count": 4,
     "ids": [
@@ -134,7 +135,7 @@
   },
   "citationReconciliation": {
     "coverageComplete": true,
-    "publicEdgeCount": 4791,
+    "publicEdgeCount": 4815,
     "missingSnapshotIds": [],
     "staleSnapshotIds": [],
     "evidence": [
@@ -177,6 +178,14 @@
         "mappedCitationCount": 16,
         "refsSha256": "e064037e85fd0afec0aa657cde649c70e0d0be0b62dea7d2a068bda3e1f56fe2",
         "url": "https://arxiv.org/html/2611.34438v1"
+      },
+      {
+        "id": "2611.35653",
+        "version": 1,
+        "completeReferenceCount": 52,
+        "mappedCitationCount": 24,
+        "refsSha256": "70abbef5cfab2b9fa8d5881d64bded97539aeba3636fca0c8cc5cfd17d6d9d82",
+        "url": "https://arxiv.org/html/2611.35653v1"
       }
     ],
     "correction": {
@@ -194,18 +203,17 @@
       "2611.29197",
       "2611.30638",
       "2611.33787",
-      "2611.34438"
-    ],
-    "revisedPaperIds": [],
-    "candidateLogIds": [
+      "2611.34438",
       "2611.35653"
     ],
+    "revisedPaperIds": [],
+    "candidateLogIds": [],
     "correctedCitationSourceIds": [
       "2609.06640"
     ]
   },
   "validation": {
-    "catalogValidator": "passed: 150 papers and 9 islands",
+    "catalogValidator": "passed: 151 papers and 9 islands",
     "generatedArtifacts": "passed: catalog index and both map layouts",
     "maintenanceTests": "passed: 118",
     "catalogIndexTests": "passed: 6",
@@ -220,6 +228,14 @@
   "judgmentCalls": [
     "The previously queued 2611.16553v1 stays in the review history. Its v2 gives a clear result in favor of the endothermic branch and is proposed at rank 145.",
     "The halo paper reassesses published limits. The CEvNS paper independently constrains the recoil response with a joint COHERENT fit and applies it to the LZ window.",
-    "The radiative 2-to-3 mechanism needs review because the ground-state dark particle produces an additional massive scalar, rather than up-scattering into a heavier dark state."
-  ]
+    "Radiative emission creates an endothermic threshold and matches ordinary up-scattering recoil endpoints at the same energy cost. Place it beside those papers because readers comparing endothermic recoil kinematics are most likely to find it there. Its mechanism is distinguished by the three-body spectrum. It proposes a signal and predicts sidebands."
+  ],
+  "editorialFollowup": {
+    "resolvedAt": "2026-11-30T12:15:35Z",
+    "arxivId": "2611.35653",
+    "version": 1,
+    "metadataSha256": "a1cf926588cca874a24a6313e4451c19aaf8694ffece40e5c99bc900ae6ff600",
+    "originalReviewReason": "Radiative 2-to-3 scattering puts energy into a new massive particle, giving an endothermic threshold while the incident dark matter stays in its ground state. The current endothermic island requires up-scattering to a heavier state and the elastic island excludes energy-changing final states. The candidate contribution is clear, but primary placement needs human review.",
+    "decision": "Include in Other endothermic DM at rank 150 following delegated editorial review."
+  }
 }
