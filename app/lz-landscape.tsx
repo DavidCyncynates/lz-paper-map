@@ -1137,6 +1137,7 @@ export function LzLandscape() {
   function finishMapPointer(pointerId: number, isTouch: boolean) {
     const viewport = mapViewportRef.current;
     if (!isTouch) {
+      if (panGestureRef.current?.active) brieflySuppressMapActivation();
       if (viewport?.hasPointerCapture(pointerId)) {
         viewport.releasePointerCapture(pointerId);
       }
@@ -1971,25 +1972,18 @@ export function LzLandscape() {
                 }
                 cancelWheelZoom();
                 resetMapActivationSuppression();
-                const target = event.target;
-                if (
-                  target instanceof Element &&
-                  target.closest('.paper-node, .island-label')
-                ) {
-                  return;
-                }
-                cameraIsFitRef.current = false;
                 panGestureRef.current = {
                   pointerId: event.pointerId,
                   startX: event.clientX,
                   startY: event.clientY,
                   scrollLeft: event.currentTarget.scrollLeft,
                   scrollTop: event.currentTarget.scrollTop,
-                  active: true,
+                  active: false,
                 };
-                setTooltipPlacement(null);
-                event.currentTarget.setPointerCapture(event.pointerId);
-                setIsPanning(true);
+              }}
+              onDragStart={(event) => {
+                // Native link/image dragging would cancel the map's pointer gesture.
+                event.preventDefault();
               }}
               onScroll={() => {
                 if (!mapLayoutReady) return;
@@ -2051,19 +2045,19 @@ export function LzLandscape() {
                     : { x: event.clientX, y: event.clientY };
                 const deltaX = currentPoint.x - gesture.startX;
                 const deltaY = currentPoint.y - gesture.startY;
-                if (event.pointerType === 'touch' && !gesture.active) {
+                if (!gesture.active) {
                   if (Math.hypot(deltaX, deltaY) <= 5) return;
                   gesture.active = true;
                   cameraInitializedRef.current = true;
                   cameraIsFitRef.current = false;
                   brieflySuppressMapActivation();
+                  setTooltipPlacement(null);
+                  setIsPanning(true);
                   if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
                     event.currentTarget.setPointerCapture(event.pointerId);
                   }
                 }
-                if (event.pointerType === 'touch') {
-                  brieflySuppressMapActivation();
-                }
+                brieflySuppressMapActivation();
                 event.preventDefault();
                 event.currentTarget.scrollLeft = gesture.scrollLeft - deltaX;
                 event.currentTarget.scrollTop = gesture.scrollTop - deltaY;
@@ -2079,7 +2073,20 @@ export function LzLandscape() {
               onPointerCancel={(event) =>
                 finishMapPointer(event.pointerId, event.pointerType === 'touch')
               }
+              onPointerLeave={(event) => {
+                // A pending mouse click has no capture; abandon it on leaving.
+                if (
+                  event.pointerType !== 'touch' &&
+                  panGestureRef.current?.pointerId === event.pointerId &&
+                  !panGestureRef.current.active
+                ) {
+                  panGestureRef.current = null;
+                }
+              }}
               onLostPointerCapture={(event) => {
+                // Child touch capture is lost normally when a pan/pinch takes
+                // capture here. Its bubbling event must not end the gesture.
+                if (event.target !== event.currentTarget) return;
                 const trackedTouch =
                   event.pointerType === 'touch' &&
                   touchPointersRef.current.has(event.pointerId);
