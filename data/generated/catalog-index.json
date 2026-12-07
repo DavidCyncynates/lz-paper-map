@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "taxonomyRevision": "2026-10-08",
-  "catalogDigest": "sha256:dfb9b5d82abf71ff3fa5c3d2be90aafeb3c5182202adb74cb28ff482defb8524",
-  "paperCount": 151,
-  "edgeCount": 4815,
+  "catalogDigest": "sha256:7157c53bc5ee8adb1eb1225c70e6ca91c770c46c4dfd158dd6e585e04732a913",
+  "paperCount": 153,
+  "edgeCount": 4822,
   "papers": {
     "2609.02823": {
       "citedBy": [
@@ -156,9 +156,11 @@
         "2611.30638",
         "2611.33787",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2611.38197",
+        "2612.04498"
       ],
-      "incomingCitationCount": 150,
+      "incomingCitationCount": 152,
       "searchText": "search for dark matter particle interactions in an extended nuclear recoil energy window with the lux zeplin lz experiment lz extends its nuclear recoil search to roughly 270 kev and reports one event consistent with a 248 23 stat 23 sys kev recoil the maximum local significance is 3 4σ and the global significance is 2 6σ the experimental anchor one unusual event interesting enough to investigate but well below the threshold for a discovery 2609 02823 lz collaboration experiment xenon nuclear recoil eft operators observation the observation lz result 248 kev candidate"
     },
     "2609.01475": {
@@ -2592,9 +2594,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.04498"
       ],
-      "incomingCitationCount": 52,
+      "incomingCitationCount": 53,
       "searchText": "high energy nuclear recoils from boosted dark matter for the lz 248 kev event beyond the halo dependent high velocity tail the authors propose light boosted dark matter whose energy is set by dark sector masses using either momentum dependent elastic scattering or near threshold inelastic scattering to confine recoils away from both lz sidebands replaces the uncertain halo tail with a boosted flux and sharply defined recoil endpoints 2609 06890 haider alhazmi doojin kim kyoungchul kong jong chul park seodong shin boosted dm recoil endpoints pseudoscalar mediator multi target tests boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.06909": {
@@ -2856,9 +2859,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.04498"
       ],
-      "incomingCitationCount": 41,
+      "incomingCitationCount": 42,
       "searchText": "boosted dark particles and the lz nuclear recoil event the authors interpret the event as elastic scattering of a boosted dark sector particle with momentum dependent pseudoscalar interactions predicting little annual modulation no leading argon signal and complementary recoils in spinful light nuclei a boosted elastic alternative with target and modulation signatures distinct from halo inelastic dark matter 2609 07742 kristjan kannike martti raidal alessandro strumia boosted particles pseudoscalar coupling target complementarity annual modulation boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.07800": {
@@ -3908,9 +3912,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.04498"
       ],
-      "incomingCitationCount": 40,
+      "incomingCitationCount": 41,
       "searchText": "cosmic ray boosted dark matter with momentum dependent interactions can explain the lz 248 kev event the authors combine a cosmic ray boosted dark matter flux with momentum dependent nonrelativistic operators finding that mathcal o 6 and mathcal o 10 can peak the xenon recoil spectrum near 248 kev produces a hard event centered spectrum without relying on the galactic halo s fastest particles 2609 11600 matti heikinheimo niklas zimmermann cosmic ray boosted dm momentum dependence nonrelativistic eft spectral peak boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.11833": {
@@ -4112,9 +4117,10 @@
         "2611.01158",
         "2611.15957",
         "2611.33787",
-        "2611.34438"
+        "2611.34438",
+        "2612.04498"
       ],
-      "incomingCitationCount": 34,
+      "incomingCitationCount": 35,
       "searchText": "boosted or inelastic discriminating interpretations of the lz 248 kev event the authors compare boosted and endothermic explanations using common effective operators finding that inelastic spectra naturally suppress low energy recoils while boosted spectra require strong momentum dependence to do so the full recoil spectrum not just the 248 kev event can separate boosted from inelastic interpretations 2609 14799 satyabrata mahapatra partha kumar paul boosted dark matter inelastic dark matter effective operators spectral discrimination comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.15027": {
@@ -4885,9 +4891,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.04498"
       ],
-      "incomingCitationCount": 19,
+      "incomingCitationCount": 20,
       "searchText": "a closer look at the lz 248 kev event through the lens of cosmic ray boosted dark matter the authors calculate cosmic ray production propagation and xenon scattering with relativistic kinematics finding that a spin dependent pseudoscalar interaction can populate the event window without filling the lower energy sideband a roughly 300 mev pseudoscalar mediator makes a cosmic ray boosted explanation viable beyond the contact limit 2609 24982 bhavesh chauhan soham sahasrabuddhe manibrata sen cosmic ray boosted dm spin dependent scattering pseudoscalar mediator relativistic kinematics boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.24988": {
@@ -5716,6 +5723,16 @@
       "citedBy": [],
       "incomingCitationCount": 0,
       "searchText": "high energy nuclear recoils from 2 to3 dark matter scattering halo dark matter can recoil against xenon while producing an additional massive scalar the energy needed to produce the scalar creates an endothermic threshold even though the dark matter stays in its ground state the kinematic endpoints match those of ordinary endothermic up scattering for the same energy cost the different spectral shape and sideband rates could distinguish the mechanisms 2611 35653 rundong fang ji heng guo ming li jia liu xiao ping wang radiative scattering 2 to 3 scattering scalar emission endothermic threshold recoil endpoints lz sidebands endothermic other endothermic dm endothermic dm up scattering"
+    },
+    "2611.38197": {
+      "citedBy": [],
+      "incomingCitationCount": 0,
+      "searchText": "adroit agentic dark matter reinterpretation and operator inference toolkit adroit demonstrates a simplified likelihood for the 248 kev lz recoil using it to rank effective interactions and compare signal fits with null searches the paper checks the approximation against published lz benchmark significances the study shows how the inferred fit depends on the interaction and on the null searches included its axial vector mediator example illustrates how collider data can exclude otherwise compatible thermal benchmarks 2611 38197 james unwin recoil likelihood effective interactions model comparison null search constraints comparisons comparisons systematics comparisons sidebands halos nuclei"
+    },
+    "2612.04498": {
+      "citedBy": [],
+      "incomingCitationCount": 0,
+      "searchText": "cosmological implications of the lux zeplin event for boosted dark matter annihilations of a heavier dark matter component produce relativistic lighter particles that scatter from xenon of three interactions tested the scalar pseudoscalar benchmark gives the smallest ratio of low to high energy recoils using the recoil motivated benchmarks the authors predict suppressed small scale structure and shifts in the cosmic dawn 21 cm spectrum their forecast finds that ska1 low could distinguish the signal for only part of the parameter space 2612 04498 rouzbeh rouzbehi min sub lee jeong han kim kyoungchul kong jong chul park two component dark matter annihilation produced flux scalar pseudoscalar interaction small scale structure 21 cm forecasts lz sidebands boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     }
   }
 }
