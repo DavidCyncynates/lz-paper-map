@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "editorial-follow-up",
+  "runAt": "2026-12-07T10:27:56Z",
+  "scanWindow": {
+    "coverageComplete": false,
+    "note": "Targeted review of one previously queued revision. Public scan timestamps and durable coverage retain the December 7 scan."
+  },
+  "resolves": {
+    "manifest": "2026-12-07-100956Z.json",
+    "arxivId": "2610.18974",
+    "version": 2,
+    "metadataSha256": "c8748090e5ff1a61c4fc3ab12e1b41f64830a02ea02edc75df56fa9a56add5f6",
+    "priorStatus": "ambiguous",
+    "decision": "accept"
+  },
+  "evidence": {
+    "previousVersion": "https://arxiv.org/abs/2610.18974v1",
+    "acceptedVersion": "https://arxiv.org/abs/2610.18974v2",
+    "analysis": "https://arxiv.org/html/2610.18974v2#S8",
+    "assessment": "The revised 70 GeV benchmark reproduces the observed abundance in kination above the adopted nucleosynthesis temperature floor. The 45 GeV benchmark overproduces at the nominal recoil normalization near that floor and can be reconciled with a lower normalization. Both benchmarks develop the same exothermic recoil mechanism and compare against published search limits. Retain the candidate contribution and the Exothermic DM placement."
+  },
+  "changes": {
+    "arxivVersion": {
+      "from": 1,
+      "to": 2
+    },
+    "updated": "2026-11-27",
+    "updatedEditorialFields": [
+      "takeaway"
+    ],
+    "resolvedCandidateLogEntry": "2610.18974v2",
+    "unchanged": [
+      "summary",
+      "contribution",
+      "role",
+      "island membership",
+      "tags",
+      "layout rank",
+      "semantic coordinates",
+      "scan timestamps"
+    ]
+  },
+  "citationReconciliation": {
+    "sourceUrl": "https://arxiv.org/html/2610.18974v2",
+    "contentSha256": "c10a5e1fff71715b608d758c77734e0b78922ccec5a683f658982aabad05ce3e",
+    "refsSha256": "8c887a3e88f66b0c41d0fc7001d8dcb2702735df53c4dc7d3c9ca52227e360ce",
+    "completeArxivReferenceCount": 84,
+    "previousMappedOutgoingCount": 24,
+    "mappedOutgoingCount": 39,
+    "addedMappedOutgoingIds": [
+      "2609.02775",
+      "2609.06760",
+      "2609.06825",
+      "2609.09138",
+      "2609.11833",
+      "2609.14799",
+      "2609.15600",
+      "2609.15742",
+      "2609.23096",
+      "2609.28740",
+      "2609.36814",
+      "2610.06756",
+      "2610.09753",
+      "2610.13930",
+      "2610.25423"
+    ],
+    "removedMappedOutgoingIds": [],
+    "publicEdgeCount": 4837
+  },
+  "validation": {
+    "catalogValidator": "passed: 153 papers and 9 islands",
+    "generatedArtifacts": "passed: catalog index and both map layouts",
+    "maintenanceTests": "passed: 118",
+    "catalogIndexTests": "passed: 6",
+    "layoutTests": "passed: 16",
+    "layoutArtifactTests": "passed: 5",
+    "mapCameraTests": "passed: 12",
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "searchArtifacts": "passed: 153 public paper pages",
+    "preservation": "passed: only the reviewed record's version, revision date, takeaway, and outgoing citations changed; only its exact candidate-log entry was resolved"
+  }
+}

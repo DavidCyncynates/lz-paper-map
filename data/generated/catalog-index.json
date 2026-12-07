@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "taxonomyRevision": "2026-10-08",
-  "catalogDigest": "sha256:7157c53bc5ee8adb1eb1225c70e6ca91c770c46c4dfd158dd6e585e04732a913",
+  "catalogDigest": "sha256:ff839458f4d75f55100ddbcfdabe6cebc12811dd078e1865a4bda348adbd5e70",
   "paperCount": 153,
-  "edgeCount": 4822,
+  "edgeCount": 4837,
   "papers": {
     "2609.02823": {
       "citedBy": [
@@ -1080,6 +1080,7 @@
         "2610.15557",
         "2610.16156",
         "2610.18234",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.29335",
@@ -1093,7 +1094,7 @@
         "2611.34438",
         "2611.35653"
       ],
-      "incomingCitationCount": 110,
+      "incomingCitationCount": 111,
       "searchText": "strong constraints on higgsino dark matter from solar capture the authors combine capture and annihilation in the sun with icecube s null result to argue for a splitting above 566 kev which would exclude the thermal higgsino interpretation of the lz event a direct challenge to the higgsino island using solar capture and neutrino telescope data 2609 02775 maxim pospelov harikrishnan ramani solar capture icecube higgsino tension inelastic dm electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.02807": {
@@ -2470,6 +2471,7 @@
         "2610.14178",
         "2610.14188",
         "2610.16156",
+        "2610.18974",
         "2610.25423",
         "2610.27105",
         "2610.29335",
@@ -2479,7 +2481,7 @@
         "2611.16689",
         "2611.22890"
       ],
-      "incomingCitationCount": 61,
+      "incomingCitationCount": 62,
       "searchText": "solar capture tests of inelastic dark matter after the lz high recoil event the authors compare solar capture limits for three lz motivated endothermic models excluding the canonical thermal higgsino benchmark while finding that the tested pseudo dirac and neutron philic spin dependent cases remain below adopted icecube limits narrows the solar neutrino challenge to fixed strength higgsino interpretations rather than all endothermic models 2609 06760 mattia di mauro halim shaikh solar capture icecube higgsino tension spin dependent dm comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.06825": {
@@ -2529,6 +2531,7 @@
         "2610.12443",
         "2610.13930",
         "2610.15557",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.25925",
@@ -2538,7 +2541,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 53,
+      "incomingCitationCount": 54,
       "searchText": "inelastic self interacting dark matter and lux zeplin 248 kev event in a dirac modular inverse seesaw the authors place an endothermic pseudo dirac self interacting dark matter fit inside a modular inverse seesaw model linking the required splitting to neutrino masses and to a possible gravitational wave signal from domain wall annihilation connects the recoil mechanism to neutrino structure self interactions and a gravitational wave signature 2609 06825 pritam das biswajit karmakar satyabrata mahapatra partha kumar paul self interacting dm inverse seesaw modular symmetry gravitational waves endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.06890": {
@@ -3490,6 +3493,7 @@
         "2610.15557",
         "2610.16156",
         "2610.18234",
+        "2610.18974",
         "2610.25423",
         "2610.25925",
         "2610.27105",
@@ -3498,7 +3502,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 61,
+      "incomingCitationCount": 62,
       "searchText": "mixing suppressed inelastic dark matter a minimal model for the lz 248 kev event the authors use singlet doublet mixing to suppress the z mediated inelastic rate without pushing the splitting deep into the halo tail and study relic abundance solar capture cooling and icecube limits near the thermal endpoint trades extreme threshold suppression for mixing suppression while retaining correlated solar and relic tests 2609 09138 seung j lee taewook youn singlet doublet fermion mixing suppression solar capture coannihilation electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.09230": {
@@ -3974,6 +3978,7 @@
         "2610.15557",
         "2610.16156",
         "2610.18234",
+        "2610.18974",
         "2610.25423",
         "2610.25925",
         "2610.27105",
@@ -3983,7 +3988,7 @@
         "2611.16553",
         "2611.34438"
       ],
-      "incomingCitationCount": 62,
+      "incomingCitationCount": 63,
       "searchText": "solar neutrino constraints on inelastic dark matter scattering in light of recent lux zeplin observations the authors extend solar neutrino constraints beyond the pure higgsino case scanning spin independent and spin dependent inelastic interactions and identifying which event favored regions icecube can test generalizes the solar capture tension while leaving room for models with inefficient capture annihilation or neutrino production 2609 11833 thong t q nguyen tim linden dan hooper solar capture icecube inelastic dm interaction scan comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.12045": {
@@ -4110,6 +4115,7 @@
         "2610.13930",
         "2610.16156",
         "2610.18234",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.25925",
@@ -4120,7 +4126,7 @@
         "2611.34438",
         "2612.04498"
       ],
-      "incomingCitationCount": 35,
+      "incomingCitationCount": 36,
       "searchText": "boosted or inelastic discriminating interpretations of the lz 248 kev event the authors compare boosted and endothermic explanations using common effective operators finding that inelastic spectra naturally suppress low energy recoils while boosted spectra require strong momentum dependence to do so the full recoil spectrum not just the 248 kev event can separate boosted from inelastic interpretations 2609 14799 satyabrata mahapatra partha kumar paul boosted dark matter inelastic dark matter effective operators spectral discrimination comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.15027": {
@@ -4266,6 +4272,7 @@
         "2610.09753",
         "2610.12443",
         "2610.18234",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.25925",
@@ -4274,7 +4281,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 28,
+      "incomingCitationCount": 29,
       "searchText": "effect of inelastic scalar dark matter in hidden u 1 scenario after the lz nuclear recoil the authors realize endothermic scalar scattering in a broken hidden u 1 model identify parameters that reproduce the relic abundance and event and compare the required dark photon kinetic mixing with beam dump and collider limits turns the recoil fit into a target for dark photon searches at lifetime and energy frontier experiments 2609 15600 arindam das takaaki nomura hidden u 1 scalar dark matter dark photon kinetic mixing endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.15634": {
@@ -4373,6 +4380,7 @@
         "2610.13930",
         "2610.16156",
         "2610.18234",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.25925",
@@ -4383,7 +4391,7 @@
         "2611.16553",
         "2611.35653"
       ],
-      "incomingCitationCount": 37,
+      "incomingCitationCount": 38,
       "searchText": "explaining the lz high energy recoil event with inelastic sneutrino dark matter in supersymmetry the authors fit the event with inelastic sneutrino dark matter in an inverse seesaw supersymmetric model and identify annihilation or coannihilation mechanisms that retain the thermal relic abundance while weakening solar neutrino signals provides supersymmetric benchmarks that survive the combined recoil solar neutrino gamma ray higgs and flavor tests considered 2609 15742 jingwei lian jin min yang sneutrino dark matter inverse seesaw solar neutrinos supersymmetry endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.15782": {
@@ -4814,6 +4822,7 @@
         "2610.09753",
         "2610.12443",
         "2610.13930",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.25925",
@@ -4822,7 +4831,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 23,
+      "incomingCitationCount": 24,
       "searchText": "the 248 kev lz recoil a possible hint of non sm like quark yukawa couplings with a scalar portal dark matter the author fits the recoil with two nearly degenerate vector like fermions coupled through a scalar portal requiring flavor specific departures in quark yukawa couplings that can arise from a dimension six operator below roughly 10 tev links an inelastic recoil fit to nonstandard quark yukawa couplings testable at colliders 2609 23096 bibhabasu de scalar portal vector like fermions quark yukawa couplings collider test endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.23477": {
@@ -5124,6 +5133,7 @@
         "2610.09753",
         "2610.12443",
         "2610.13930",
+        "2610.18974",
         "2610.21041",
         "2610.25423",
         "2610.29335",
@@ -5131,7 +5141,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 13,
+      "incomingCitationCount": 14,
       "searchText": "heavy higgsino dark matter at the scale of the vanishing higgs quartic the event specific limit of this high scale supersymmetry construction uses 100 1000 tev higgsinos roughly 10 7 gev majorana gauginos and a 330 480 kev splitting with low reheat freeze in supplying the relic abundance a much heavier nonthermal higgsino can evade the sideband and solar problems of the thermal benchmark while retaining a link to the scale where the higgs quartic vanishes 2609 28740 james unwin pev higgsino high scale supersymmetry boltzmann suppressed freeze in vanishing higgs quartic electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.28819": {
@@ -5315,6 +5325,7 @@
         "2610.09753",
         "2610.13930",
         "2610.18234",
+        "2610.18974",
         "2610.25423",
         "2610.25925",
         "2610.27105",
@@ -5322,7 +5333,7 @@
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 15,
+      "incomingCitationCount": 16,
       "searchText": "does the high energy lux zeplin event suggest hyperfine atomic dark matter the authors fit the recoil with hyperfine excitation of tev scale hydrogen like atomic dark matter at a roughly 340 kev splitting placing xenon near threshold on the high speed halo tail the atomic benchmark predicts a sharp target hierarchy large annual modulation and enhanced reach when the large magellanic cloud is included 2609 36814 prolay chanda bhaskar das sagnik mukherjee atomic dark matter hyperfine excitation target hierarchy annual modulation endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.37545": {
@@ -5471,12 +5482,13 @@
     "2610.06756": {
       "citedBy": [
         "2610.12443",
+        "2610.18974",
         "2610.25925",
         "2610.27105",
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 5,
+      "incomingCitationCount": 6,
       "searchText": "one event two frontiers from lz to lhc the authors recast the atlas monojet search against elastic dark matter operators that fit the lz recoil testing whether the event compatible couplings survive collider constraints for most operators studied lhc data exclude the lz interpretation below roughly the tev scale subject to the validity of the effective field theory 2610 06756 md sadique anwar nivedita ghosh sahabub jahedi tarak nath maity elastic scattering atlas monojet effective field theory momentum dependent operators elastic elastic high recoil dm elastic dm hard scattering spectra"
     },
     "2610.08648": {
@@ -5507,13 +5519,14 @@
         "2609.10491",
         "2610.12443",
         "2610.13930",
+        "2610.18974",
         "2610.25423",
         "2610.25925",
         "2610.29335",
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 8,
+      "incomingCitationCount": 9,
       "searchText": "can nuclear recoils and solar neutrinos resolve the composition of singlino higgsino dark matter the authors compare singlino and higgsino dominated states that can reproduce the lz recoil using solar capture and annihilation to distinguish compositions that nuclear scattering alone leaves degenerate solar neutrino signals exclude the studied higgsino pair inelastic fits while leaving singlino ground state and weak transition alternatives subject to halo and annihilation assumptions 2610 09753 jingwei lian jin min yang singlino higgsino dark matter solar neutrinos inelastic scattering nmssm electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2610.12443": {
@@ -5530,13 +5543,14 @@
     },
     "2610.13930": {
       "citedBy": [
+        "2610.18974",
         "2610.25423",
         "2610.25925",
         "2611.01158",
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 5,
+      "incomingCitationCount": 6,
       "searchText": "the lz inelastic splitting as a probe of anomaly mediation the authors realize mixing suppressed pseudo dirac dark matter in the mrssm where an r symmetric dirac bino supplies the inelastic z transition and wino coannihilation sets the relic abundance connects the lz compatible splitting to anomaly mediation and warped stabilization while retaining tests through elastic scattering solar neutrinos and long lived charged states 2610 13930 seung j lee taewook youn pseudo dirac dark matter mrssm anomaly mediation wino coannihilation electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2610.14178": {
@@ -5593,7 +5607,7 @@
         "2611.16553"
       ],
       "incomingCitationCount": 5,
-      "searchText": "exothermic dark photon dark matter and the lz high recoil event finite reheating constraints the author studies a freeze in pseudo dirac dark sector in which a surviving excited state down scatters through a dark photon to produce the lz high energy recoil with the abundance calculated across finite reheating histories connects the exothermic recoil benchmark to pre radiation production and dilution finding viable matter like and quartic reheating cases while the tested adiabatic kination history fails the adopted bbn cutoff 2610 18974 kuldeep deka dark photon pseudo dirac dark matter exothermic scattering freeze in non instantaneous reheating exothermic exothermic dm exothermic dm down scattering"
+      "searchText": "exothermic dark photon dark matter and the lz high recoil event finite reheating constraints the author studies a freeze in pseudo dirac dark sector in which a surviving excited state down scatters through a dark photon to produce the lz high energy recoil with the abundance calculated across finite reheating histories at the nominal one event normalization kination can reproduce the observed dark matter abundance above the paper s nucleosynthesis temperature cutoff at 70 gev at 45 gev resonant z exchange causes overproduction at the cutoff which a lower recoil normalization can relieve 2610 18974 kuldeep deka dark photon pseudo dirac dark matter exothermic scattering freeze in non instantaneous reheating exothermic exothermic dm exothermic dm down scattering"
     },
     "2610.21041": {
       "citedBy": [
@@ -5616,11 +5630,12 @@
     },
     "2610.25423": {
       "citedBy": [
+        "2610.18974",
         "2611.01158",
         "2611.15957",
         "2611.16553"
       ],
-      "incomingCitationCount": 3,
+      "incomingCitationCount": 4,
       "searchText": "exothermic dark matter with a dark higgs the lz 248 kev event and the galactic center excess the authors explain the lz recoil with exothermic down scattering in a dark u 1 model whose dark higgs generates both the dark photon mass and the splitting between dark matter states a computed excited state fraction leaves two event fitting branches cosmic microwave background limits disfavor the lighter branch while the heavier branch can also fit the southern sky galactic center gamma ray excess for a nearby dark higgs mass 2610 25423 jinheung kim jongkuk kim pyungwon ko dark photon dark higgs exothermic scattering excited state abundance galactic center gamma rays exothermic exothermic dm exothermic dm down scattering"
     },
     "2610.25925": {
