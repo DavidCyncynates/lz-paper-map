@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "runId": "f7d34dc5-9d38-4251-aa00-2c5766ccb2b2",
+  "runAt": "2026-12-07T10:09:56Z",
+  "scanWindow": {
+    "previousSuccessfulScan": "2026-11-30T10:47:51Z",
+    "overlapStart": "2026-11-28",
+    "coverageEnd": "2026-12-07",
+    "coverageComplete": true,
+    "note": "Public arXiv advanced searches exhausted five category result sets to cover November 28–30. Live category listings covered December 1–7."
+  },
+  "discovery": {
+    "inspireDisplayedResults": 182,
+    "inspireNewIds": [
+      "2612.05283",
+      "2612.04498",
+      "2611.41796",
+      "2612.02502",
+      "2611.40076",
+      "2611.38197"
+    ],
+    "inspireSourceUrl": "https://inspirehep.net/literature?sort=mostrecent&size=100&page=1&q=refersto%3Arecid%3A3199115",
+    "inspireFrontierReachedAtRank": 7,
+    "listingSources": 15,
+    "historicalBackfillSources": [
+      {
+        "category": "astro-ph.CO",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.CO&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-28&date-to_date=2026-11-30&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 11,
+        "pageCount": 1,
+        "contentSha256": "dd42441aac360d1228345bac26ce764246c5b96c4c53a70d773824f8b735dfc1"
+      },
+      {
+        "category": "astro-ph.HE",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.HE&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-28&date-to_date=2026-11-30&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 10,
+        "pageCount": 1,
+        "contentSha256": "8bffd3c90799afd0086af85992ec41cde8e21d18aa1284128fd397cb6aa857f7"
+      },
+      {
+        "category": "hep-ex",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ex&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-28&date-to_date=2026-11-30&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 15,
+        "pageCount": 1,
+        "contentSha256": "c5efce9c793836329294661890cf27551d94dcf037fad72b160ef38cdeee95ce"
+      },
+      {
+        "category": "hep-ph",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ph&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-28&date-to_date=2026-11-30&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 23,
+        "pageCount": 1,
+        "contentSha256": "c7e47bb637f25ecfbbb67ebb87df99088b38a4efc083870373f63b894643c551"
+      },
+      {
+        "category": "hep-th",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-th&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-11-28&date-to_date=2026-11-30&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 23,
+        "pageCount": 1,
+        "contentSha256": "e605c21ed1f434678d188eac257b11f469317725760e774cb127daa4a41e7558"
+      }
+    ],
+    "targetedSearches": 11,
+    "rotatingAuthorCatchups": 8,
+    "candidateCount": 11
+  },
+  "added": [
+    {
+      "id": "2611.38197",
+      "version": 1,
+      "layoutRank": 151,
+      "primaryIsland": "comparisons",
+      "contribution": "other",
+      "assessment": "The exact-version paper fits the 248 keV event across effective interactions, checks its approximate likelihood against published benchmarks, and compares signal and null-search fits. Classify as comparisons and other because the central result is a reusable analysis tool and its demonstrations.",
+      "url": "https://arxiv.org/abs/2611.38197v1"
+    },
+    {
+      "id": "2612.04498",
+      "version": 1,
+      "layoutRank": 152,
+      "primaryIsland": "boosted",
+      "contribution": "candidate",
+      "assessment": "Develops a boosted candidate through relativistic xenon recoil spectra and a three-operator comparison. Halo annihilation creates the energetic daughter flux. The 21-cm analysis forecasts sensitivity, so the contribution is candidate.",
+      "url": "https://arxiv.org/abs/2612.04498v1"
+    }
+  ],
+  "revised": [],
+  "ambiguous": [
+    {
+      "id": "2610.18974",
+      "version": 2,
+      "metadataSha256": "c8748090e5ff1a61c4fc3ab12e1b41f64830a02ea02edc75df56fa9a56add5f6",
+      "reason": "Version 2 retains the exothermic candidate but reports viable kination for the 70 GeV benchmark, materially changing the established takeaway about the BBN cutoff. Review the takeaway before advancing the public version; retain the candidate contribution and exothermic island.",
+      "url": "https://arxiv.org/abs/2610.18974v2"
+    }
+  ],
+  "excluded": {
+    "count": 8,
+    "ids": [
+      "2606.09116v3",
+      "2611.40076v1",
+      "2611.41671v1",
+      "2611.41796v1",
+      "2611.41882v1",
+      "2612.02500v1",
+      "2612.02502v1",
+      "2612.05283v1"
+    ]
+  },
+  "citationReconciliation": {
+    "coverageComplete": true,
+    "publicEdgeCount": 4822,
+    "missingSnapshotIds": [],
+    "staleSnapshotIds": [],
+    "evidence": [
+      {
+        "id": "2610.18974",
+        "version": 2,
+        "completeReferenceCount": 84,
+        "note": "Stored for review. The published catalog still pins v1 and its graph uses the v1 bibliography.",
+        "refsSha256": "8c887a3e88f66b0c41d0fc7001d8dcb2702735df53c4dc7d3c9ca52227e360ce",
+        "url": "https://arxiv.org/html/2610.18974v2"
+      },
+      {
+        "id": "2611.35653",
+        "version": 1,
+        "completeReferenceCount": 52,
+        "mappedCitationCount": 24,
+        "refsSha256": "70abbef5cfab2b9fa8d5881d64bded97539aeba3636fca0c8cc5cfd17d6d9d82",
+        "url": "https://arxiv.org/html/2611.35653v1"
+      },
+      {
+        "id": "2611.38197",
+        "version": 1,
+        "completeReferenceCount": 66,
+        "mappedCitationCount": 1,
+        "refsSha256": "63dcdf195d320fa6debaf6bed07a196c12fc02b8639977b26e59bf66147e2ba5",
+        "url": "https://arxiv.org/html/2611.38197v1"
+      },
+      {
+        "id": "2612.04498",
+        "version": 1,
+        "completeReferenceCount": 57,
+        "mappedCitationCount": 6,
+        "refsSha256": "060a9dfb0471973ab263f94b9cb844db13b86a7c2895580e5b6222be3672bcca",
+        "url": "https://arxiv.org/html/2612.04498v1"
+      }
+    ]
+  },
+  "changes": {
+    "addedPaperIds": [
+      "2611.38197",
+      "2612.04498"
+    ],
+    "revisedPaperIds": [],
+    "candidateLogIds": [
+      "2610.18974"
+    ],
+    "addedCitationEdges": 7
+  },
+  "validation": {
+    "catalogValidator": "passed: 153 papers and 9 islands",
+    "generatedArtifacts": "passed: catalog index and both map layouts",
+    "maintenanceTests": "passed: 118",
+    "catalogIndexTests": "passed: 6",
+    "layoutTests": "passed: 16",
+    "layoutArtifactTests": "passed: 5",
+    "mapCameraTests": "passed: 12",
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "searchArtifacts": "passed: 153 paper pages and sitemap entries",
+    "preservation": "passed: all 151 prior records, nine islands and five prior candidate-log entries are identical"
+  },
+  "judgmentCalls": [
+    "ADROIT belongs in Comparisons & systematics because its event analysis compares effective interactions and benchmarks an approximate likelihood. Its main contribution is a reusable tool with worked analyses (other).",
+    "The two-component study develops a boosted recoil candidate. Its 21-cm forecasts are complementary tests of the model.",
+    "2610.18974v2 changes the conclusion about viable kination for a benchmark. Review the established takeaway before advancing the pinned version."
+  ]
+}
