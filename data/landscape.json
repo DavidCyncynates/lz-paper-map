@@ -5972,11 +5972,11 @@
       "id": "2610.18974",
       "layoutRank": 131,
       "arxivId": "2610.18974",
-      "arxivVersion": 1,
+      "arxivVersion": 2,
       "title": "Exothermic dark-photon dark matter and the LZ high-recoil event: finite-reheating constraints",
       "authors": ["Kuldeep Deka"],
       "published": "2026-10-13",
-      "updated": "2026-10-13",
+      "updated": "2026-11-27",
       "url": "https://arxiv.org/abs/2610.18974",
       "role": "explanation",
       "contribution": "candidate",
@@ -5990,15 +5990,18 @@
         "non-instantaneous reheating"
       ],
       "summary": "The author studies a freeze-in pseudo-Dirac dark sector in which a surviving excited state down-scatters through a dark photon to produce the LZ high-energy recoil, with the abundance calculated across finite-reheating histories.",
-      "takeaway": "Connects the exothermic recoil benchmark to pre-radiation production and dilution, finding viable matter-like and quartic reheating cases while the tested adiabatic-kination history fails the adopted BBN cutoff.",
+      "takeaway": "At the nominal one-event normalization, kination can reproduce the observed dark matter abundance above the paper’s nucleosynthesis temperature cutoff at 70 GeV. At 45 GeV, resonant Z exchange causes overproduction at the cutoff, which a lower recoil normalization can relieve.",
       "x": 84.8,
       "y": 70.2,
       "cites": [
-        "2609.01583", "2609.01590", "2609.02823", "2609.04175", "2609.04673",
-        "2609.05204", "2609.06153", "2609.09015", "2609.09385", "2609.13130",
-        "2609.15118", "2609.15634", "2609.15714", "2609.15782", "2609.15985",
-        "2609.17412", "2609.17935", "2609.21444", "2609.26570", "2609.28415",
-        "2609.33869", "2609.34230", "2609.35650", "2610.01613"
+        "2609.01583", "2609.01590", "2609.02775", "2609.02823", "2609.04175",
+        "2609.04673", "2609.05204", "2609.06153", "2609.06760", "2609.06825",
+        "2609.09015", "2609.09138", "2609.09385", "2609.11833", "2609.13130",
+        "2609.14799", "2609.15118", "2609.15600", "2609.15634", "2609.15714",
+        "2609.15742", "2609.15782", "2609.15985", "2609.17412", "2609.17935",
+        "2609.21444", "2609.23096", "2609.26570", "2609.28415", "2609.28740",
+        "2609.33869", "2609.34230", "2609.35650", "2609.36814", "2610.01613",
+        "2610.06756", "2610.09753", "2610.13930", "2610.25423"
       ]
     },
     {

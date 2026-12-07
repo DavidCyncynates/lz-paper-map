@@ -45,15 +45,6 @@
       "title": "Photon-Mediated Axino-Bino Scattering Process for the LZ High-Energy Recoil Event",
       "reason": "The paper gives both a virial-halo endothermic benchmark and a boosted-flux benchmark; choosing between the endothermic and boosted primary islands requires human judgment.",
       "sourceUrl": "https://arxiv.org/abs/2611.26274v1"
-    },
-    {
-      "arxivId": "2610.18974",
-      "version": 2,
-      "metadataSha256": "c8748090e5ff1a61c4fc3ab12e1b41f64830a02ea02edc75df56fa9a56add5f6",
-      "status": "ambiguous",
-      "title": "Exothermic dark-photon dark matter and the LZ high-recoil event: finite-reheating constraints",
-      "reason": "Version 2 retains the exothermic candidate but reports viable kination for the 70 GeV benchmark, materially changing the established takeaway about the BBN cutoff. Review the takeaway before advancing the public version; retain the candidate contribution and exothermic island.",
-      "sourceUrl": "https://arxiv.org/abs/2610.18974v2"
     }
   ]
 }
