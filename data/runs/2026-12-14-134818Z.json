@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "runId": "eb0153f9-7f4a-4e2c-986e-488e3ccdb7fa",
+  "runAt": "2026-12-14T13:48:18Z",
+  "scanWindow": {
+    "previousSuccessfulScan": "2026-12-07T10:09:56Z",
+    "overlapStart": "2026-12-05",
+    "coverageEnd": "2026-12-14",
+    "coverageComplete": true,
+    "note": "The five exhaustive arXiv category searches covered December 5–7, and live category listings supplied December 8–14."
+  },
+  "discovery": {
+    "inspireDisplayedResults": 187,
+    "inspirePageSize": 100,
+    "inspireNewIds": [
+      "2612.16001",
+      "2612.17097",
+      "2612.13677",
+      "2612.11993"
+    ],
+    "inspireSourceUrl": "https://inspirehep.net/literature?sort=mostrecent&size=100&page=1&q=refersto%3Arecid%3A3199115",
+    "inspireFrontierReachedAtRank": 5,
+    "listingSources": 15,
+    "historicalBackfillSources": [
+      {
+        "category": "astro-ph.CO",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.CO&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-12-05&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 18,
+        "pageCount": 1,
+        "contentSha256": "aec77f490432469ad09c9c0a849e7d797be96b535d464759ee0e8b4b9769aa8b"
+      },
+      {
+        "category": "astro-ph.HE",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=astro-ph.HE&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-12-05&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 12,
+        "pageCount": 1,
+        "contentSha256": "b46cf70d4c464391e01d90189c156a556ed9990c9d09b2cd33cec32459a3605b"
+      },
+      {
+        "category": "hep-ex",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ex&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-12-05&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 12,
+        "pageCount": 1,
+        "contentSha256": "3cad1777e7c2a1a24cd7ba8a257d2b970fe44d3e3547edf16e30114c01f3d909"
+      },
+      {
+        "category": "hep-ph",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-ph&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-12-05&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 6,
+        "pageCount": 1,
+        "contentSha256": "3523304f6d7a230147a1a3be7d8dff3048bad2eeeb022e50d9effd3e3dff3b6e"
+      },
+      {
+        "category": "hep-th",
+        "url": "https://arxiv.org/search/advanced?advanced=&terms-0-operator=AND&terms-0-term=hep-th&terms-0-field=cross_list_category&classification-include_cross_list=include&date-filter_by=date_range&date-from_date=2026-12-05&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=hide&size=200&order=-announced_date_first",
+        "resultCount": 37,
+        "pageCount": 1,
+        "contentSha256": "dee4c0f288fc5c64e3ed0d823d4a82196e6d7b081d49b7bc453e5f61b6d03af2"
+      }
+    ],
+    "targetedSearches": 11,
+    "rotatingAuthorCatchups": 8,
+    "candidateCount": 16,
+    "bundleSha256": "65c3a70852b17c04271bc3b024927a6c173d43e294d3d723d2ecb01462649d98"
+  },
+  "added": [
+    {
+      "id": "2612.13677",
+      "version": 1,
+      "layoutRank": 153,
+      "primaryIsland": "comparisons",
+      "contribution": "candidate-and-bound",
+      "assessment": "Comparisons & systematics, candidate-and-bound. It fits elastic, endothermic and exothermic explanations to the recoil using a binned likelihood reconstructed from public data, and derives substantive 90% confidence limits on coherent elastic couplings even where the fits favor background alone.",
+      "url": "https://arxiv.org/abs/2612.13677v1"
+    },
+    {
+      "id": "2612.16001",
+      "version": 1,
+      "layoutRank": 154,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Other endothermic DM, candidate. Its main result is the IRIS up-scattering benchmark and its testable two-lobe recoil spectrum. The approximate LZ recast supports the benchmark fit and gives conditional checks on additional elastic and exothermic components in Appendix E with nuisance parameters fixed.",
+      "url": "https://arxiv.org/abs/2612.16001v1"
+    }
+  ],
+  "revised": [],
+  "ambiguous": [],
+  "editorialResolutions": [
+    {
+      "id": "2612.11993",
+      "version": 2,
+      "metadataSha256": "1a27747db908b9ee0f7f9a2d3ddd6e4c46a60882efb044e598e43ea0f0335bad",
+      "priorStatus": "ambiguous",
+      "decision": "excluded",
+      "reason": "Section V.3 shows that two accidental-coincidence models agree across the extended search region, but gives no accidental rate at the 248 keV event and does not change its interpretation. The paper's central result is a background model for near-threshold searches.",
+      "url": "https://arxiv.org/html/2612.11993v2"
+    }
+  ],
+  "excluded": {
+    "count": 14,
+    "ids": [
+      "2508.16475v2",
+      "2604.24410v2",
+      "2605.08133v3",
+      "2606.11708v2",
+      "2608.14135v2",
+      "2610.32813v3",
+      "2611.37054v1",
+      "2611.37424v1",
+      "2612.00904v1",
+      "2612.03827v1",
+      "2612.11993v2",
+      "2612.17097v1",
+      "2612.17304v1",
+      "2612.17544v1"
+    ]
+  },
+  "citationReconciliation": {
+    "coverageComplete": true,
+    "publicEdgeCount": 4908,
+    "missingSnapshotIds": [],
+    "staleSnapshotIds": [],
+    "evidence": [
+      {
+        "id": "2612.13677",
+        "version": 1,
+        "completeReferenceCount": 87,
+        "mappedCitationCount": 67,
+        "refsSha256": "76d228db456e230576433c6eeeb11a3070b94d9e5da8b8b2b4ce46be28550499",
+        "url": "https://arxiv.org/html/2612.13677v1"
+      },
+      {
+        "id": "2612.16001",
+        "version": 1,
+        "completeReferenceCount": 51,
+        "mappedCitationCount": 4,
+        "refsSha256": "017bdd42b48631ec933101f59872fe0be72757474fd161dee8f5c827b86599e2",
+        "url": "https://arxiv.org/html/2612.16001v1"
+      }
+    ],
+    "note": "All edges were checked against bibliography snapshots for the cataloged versions. For 2609.06640, the checked v1 snapshot remains the source while v2 is under review."
+  },
+  "changes": {
+    "addedPaperIds": [
+      "2612.13677",
+      "2612.16001"
+    ],
+    "revisedPaperIds": [],
+    "candidateLogIds": [],
+    "addedCitationEdges": 71
+  },
+  "validation": {
+    "catalogValidator": "passed for 155 papers and 9 islands",
+    "generatedArtifacts": "passed for catalog index and both map layouts",
+    "maintenanceTests": "118 passed",
+    "catalogIndexTests": "6 passed",
+    "layoutTests": "16 passed",
+    "layoutArtifactTests": "5 passed",
+    "mapCameraTests": "12 passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "searchArtifacts": "155 paper pages and sitemap entries verified",
+    "preservation": "All 153 existing paper records, nine islands, and five prior candidate-log entries match main."
+  },
+  "judgmentCalls": [
+    "Comparisons & systematics, candidate-and-bound. It fits elastic, endothermic and exothermic explanations to the recoil using a binned likelihood reconstructed from public data, and derives substantive 90% confidence limits on coherent elastic couplings even where the fits favor background alone.",
+    "Other endothermic DM, candidate. Its main result is the IRIS up-scattering benchmark and its testable two-lobe recoil spectrum. The approximate LZ recast supports the benchmark fit and gives conditional checks on additional elastic and exothermic components in Appendix E with nuisance parameters fixed.",
+    "Exclude the accidental-coincidence study because its extended-window comparison does not quantify the background at the event. Directly relevant detector-background studies fit the existing Comparisons & systematics island.",
+    "Adjusted the semantic positions of the two new records to keep a simulated future addition within the layout stability limits."
+  ]
+}
