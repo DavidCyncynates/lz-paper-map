@@ -84,17 +84,20 @@
     }
   ],
   "revised": [],
-  "ambiguous": [
+  "ambiguous": [],
+  "editorialResolutions": [
     {
       "id": "2612.11993",
       "version": 2,
       "metadataSha256": "1a27747db908b9ee0f7f9a2d3ddd6e4c46a60882efb044e598e43ea0f0335bad",
-      "reason": "Section V.2 compares accidental-coincidence models and finds agreement across the extended LZ search region containing the 248 keV event. This directly informs the background model for that region, but the paper focuses on low-energy searches and gives no event-specific accidental rate. Review whether the regional cross-check warrants inclusion as Comparisons & systematics (other).",
-      "url": "https://arxiv.org/abs/2612.11993v2"
+      "priorStatus": "ambiguous",
+      "decision": "excluded",
+      "reason": "Section V.3 shows that two accidental-coincidence models agree across the extended search region, but gives no accidental rate at the 248 keV event and does not change its interpretation. The paper's central result is a background model for near-threshold searches.",
+      "url": "https://arxiv.org/html/2612.11993v2"
     }
   ],
   "excluded": {
-    "count": 13,
+    "count": 14,
     "ids": [
       "2508.16475v2",
       "2604.24410v2",
@@ -106,6 +109,7 @@
       "2611.37424v1",
       "2612.00904v1",
       "2612.03827v1",
+      "2612.11993v2",
       "2612.17097v1",
       "2612.17304v1",
       "2612.17544v1"
@@ -142,9 +146,7 @@
       "2612.16001"
     ],
     "revisedPaperIds": [],
-    "candidateLogIds": [
-      "2612.11993"
-    ],
+    "candidateLogIds": [],
     "addedCitationEdges": 71
   },
   "validation": {
@@ -164,7 +166,7 @@
   "judgmentCalls": [
     "Comparisons & systematics, candidate-and-bound. It fits elastic, endothermic and exothermic explanations to the recoil using a binned likelihood reconstructed from public data, and derives substantive 90% confidence limits on coherent elastic couplings even where the fits favor background alone.",
     "Other endothermic DM, candidate. Its main result is the IRIS up-scattering benchmark and its testable two-lobe recoil spectrum. The approximate LZ recast supports the benchmark fit and gives conditional checks on additional elastic and exothermic components in Appendix E with nuisance parameters fixed.",
-    "Section V.2 compares accidental-coincidence models and finds agreement across the extended LZ search region containing the 248 keV event. This directly informs the background model for that region, but the paper focuses on low-energy searches and gives no event-specific accidental rate. Review whether the regional cross-check warrants inclusion as Comparisons & systematics (other).",
+    "Exclude the accidental-coincidence study because its extended-window comparison does not quantify the background at the event. Directly relevant detector-background studies fit the existing Comparisons & systematics island.",
     "Adjusted the semantic positions of the two new records to keep a simulated future addition within the layout stability limits."
   ]
 }
