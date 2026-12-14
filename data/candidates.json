@@ -45,6 +45,15 @@
       "title": "Photon-Mediated Axino-Bino Scattering Process for the LZ High-Energy Recoil Event",
       "reason": "The paper gives both a virial-halo endothermic benchmark and a boosted-flux benchmark; choosing between the endothermic and boosted primary islands requires human judgment.",
       "sourceUrl": "https://arxiv.org/abs/2611.26274v1"
+    },
+    {
+      "arxivId": "2612.11993",
+      "version": 2,
+      "metadataSha256": "1a27747db908b9ee0f7f9a2d3ddd6e4c46a60882efb044e598e43ea0f0335bad",
+      "status": "ambiguous",
+      "title": "Modeling the accidental coincidence background for low-energy nuclear-recoil searches with the LUX-ZEPLIN experiment",
+      "reason": "Section V.2 compares accidental-coincidence models and finds agreement across the extended LZ search region containing the 248 keV event. This directly informs the background model for that region, but the paper focuses on low-energy searches and gives no event-specific accidental rate. Review whether the regional cross-check warrants inclusion as Comparisons & systematics (other).",
+      "sourceUrl": "https://arxiv.org/abs/2612.11993v2"
     }
   ]
 }

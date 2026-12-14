@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "taxonomyRevision": "2026-10-08",
-  "catalogDigest": "sha256:ff839458f4d75f55100ddbcfdabe6cebc12811dd078e1865a4bda348adbd5e70",
-  "paperCount": 153,
-  "edgeCount": 4837,
+  "catalogDigest": "sha256:066ee2071eedf1637946250d79e02754a87d3f4eab6f0844581f8ec36b6b7dec",
+  "paperCount": 155,
+  "edgeCount": 4908,
   "papers": {
     "2609.02823": {
       "citedBy": [
@@ -158,9 +158,11 @@
         "2611.34438",
         "2611.35653",
         "2611.38197",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677",
+        "2612.16001"
       ],
-      "incomingCitationCount": 152,
+      "incomingCitationCount": 154,
       "searchText": "search for dark matter particle interactions in an extended nuclear recoil energy window with the lux zeplin lz experiment lz extends its nuclear recoil search to roughly 270 kev and reports one event consistent with a 248 23 stat 23 sys kev recoil the maximum local significance is 3 4σ and the global significance is 2 6σ the experimental anchor one unusual event interesting enough to investigate but well below the threshold for a discovery 2609 02823 lz collaboration experiment xenon nuclear recoil eft operators observation the observation lz result 248 kev candidate"
     },
     "2609.01475": {
@@ -263,9 +265,10 @@
         "2611.15957",
         "2611.16553",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 99,
+      "incomingCitationCount": 100,
       "searchText": "inelastic dark matter signature at high recoil energy in lux zeplin and cresst heavy halo dark matter scatters into a more massive state a splitting near 350 kev suppresses lower energy events and the preferred region could be tested by a planned cresst upgrade a generic endothermic explanation that shifts the recoil toward lz s high energy window 2609 01475 liangliang su jin min yang wen na yang endothermic dm terrestrial upscattering cresst heavy dark matter endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.01504": {
@@ -376,9 +379,10 @@
         "2611.16553",
         "2611.33787",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2612.16001"
       ],
-      "incomingCitationCount": 107,
+      "incomingCitationCount": 108,
       "searchText": "higgsino above the sea of fog a thermal 1 1 tev higgsino with a several hundred kev neutral state splitting can reach the event though the rate depends strongly on the uncertain high speed tail of the galactic halo places the event in a minimal thermal higgsino setting and emphasizes its astrophysical sensitivity 2609 01504 jiji fan matthew reece thermal higgsino halo tail high scale susy gauginos electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.01583": {
@@ -609,9 +613,10 @@
         "2611.21737",
         "2611.16553",
         "2611.33787",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 104,
+      "incomingCitationCount": 105,
       "searchText": "tev higgsino dark matter from lz nuclear recoil to fermi lat gamma rays a 1 1 tev inelastic higgsino is connected to a mild fermi lat galactic center preference and to future gamma ray tests with h e s s and ctao connects a higgsino fit of lz to independent indirect detection channels 2609 01590 lei wu yang zhang bin zhu higgsino fermi lat gamma rays h e s s ctao electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.01592": {
@@ -701,9 +706,10 @@
         "2610.18234",
         "2610.25423",
         "2610.25925",
-        "2611.01158"
+        "2611.01158",
+        "2612.13677"
       ],
-      "incomingCitationCount": 86,
+      "incomingCitationCount": 87,
       "searchText": "fermionic dark matter absorption and the high energy event in lux zeplin absorption of a roughly 247 mev fermionic dark matter particle on xenon converts its rest mass into a nearly monoenergetic recoil the required benchmark is reported to be in strong tension with a kamland recast a distinct absorption mechanism that naturally lands at 248 kev but faces an important external constraint 2609 01592 yuanchao lou chih ting lu fermionic dm absorption neutral current kamland tension absorption absorption nucleon disappearance absorption disappearance rest mass recoil"
     },
     "2609.01892": {
@@ -975,9 +981,10 @@
         "2611.16689",
         "2611.16553",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 108,
+      "incomingCitationCount": 109,
       "searchText": "dark matter at the kinematic edge interpreting the 248 kev lz nuclear recoil candidate a broad comparison finds ordinary elastic spin independent scattering poorly suited to the isolated recoil while spin dependent and endothermic interactions remain viable it develops pseudo dirac and thermal higgsino benchmarks a bridge between operator level fits and concrete particle models with cosmological constraints 2609 02608 mattia di mauro pseudo dirac dm higgsino relic density indirect detection endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.02775": {
@@ -1092,9 +1099,10 @@
         "2611.29197",
         "2611.33787",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 111,
+      "incomingCitationCount": 112,
       "searchText": "strong constraints on higgsino dark matter from solar capture the authors combine capture and annihilation in the sun with icecube s null result to argue for a splitting above 566 kev which would exclude the thermal higgsino interpretation of the lz event a direct challenge to the higgsino island using solar capture and neutrino telescope data 2609 02775 maxim pospelov harikrishnan ramani solar capture icecube higgsino tension inelastic dm electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.02807": {
@@ -1188,9 +1196,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 90,
+      "incomingCitationCount": 91,
       "searchText": "a peccei quinn origin for inelastic electroweak dark matter after lux zeplin peccei quinn breaking splits a vectorlike electroweak doublet the resulting subcomponent of dark matter can explain the recoil while axions provide the remaining abundance a mixed axion electroweak scenario with a possible luminous signal 2609 02807 luca visinelli peccei quinn electroweak doublet axion luminous dm electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.02868": {
@@ -1421,9 +1430,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 81,
+      "incomingCitationCount": 82,
       "searchText": "inelastic signatures of electroweak dark matter coupled majorana and dirac electroweak multiplets generate a neutral state splitting and off diagonal z interaction matching one event selects representation dependent thermal benchmarks and correlated low energy signals generalizes the electroweak mechanism beyond a single representation and exposes correlated predictions 2609 04144 juri smirnov spencer griffith john f beacom electroweak multiplets inelastic dm z exchange thermal relic electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.04163": {
@@ -1516,9 +1526,10 @@
         "2611.15957",
         "2611.21737",
         "2611.16553",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 89,
+      "incomingCitationCount": 90,
       "searchText": "tev higgsino interpretation of the lz high recoil event with intermediate scale electroweak gauginos a gut scale bino wino cancellation yields the required higgsino splitting with a wino near 120 tev the construction also discusses the newly raised solar capture constraints a uv level response to how a higgsino could acquire the required small splitting 2609 04163 xiaokang du fei wang higgsino bino wino cancellation high scale gauginos solar capture electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.04175": {
@@ -1623,9 +1634,10 @@
         "2611.15957",
         "2611.21737",
         "2611.33787",
-        "2611.34438"
+        "2611.34438",
+        "2612.13677"
       ],
-      "incomingCitationCount": 101,
+      "incomingCitationCount": 102,
       "searchText": "confronting the higgsino interpretation of the lz event with the high energy sideband the authors argue that a full density thermal higgsino should also populate an empty higher energy sideband the strength of the tension depends on acceptance information that is not yet public a second major challenge to the thermal higgsino reading focused on lz s own sideband 2609 04175 nicholas l rodd benjamin r safdi tracy r slatyer weishuang linda xu high energy sideband higgsino tension acceptance nonthermal dm electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.04181": {
@@ -1716,9 +1728,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.34438"
+        "2611.34438",
+        "2612.13677"
       ],
-      "incomingCitationCount": 87,
+      "incomingCitationCount": 88,
       "searchText": "seasonal dark matter from the lux zeplin high energy event generic endothermic dark matter near the halo s kinematic edge can fit the event and should modulate annually by more than 50 reaching nearly 100 in some regions turns the fragile halo tail dependence into a strong seasonal test 2609 04181 christopher mccabe annual modulation kinematic edge endothermic dm halo tail endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.04185": {
@@ -1795,9 +1808,10 @@
         "2610.27105",
         "2610.32747",
         "2611.01158",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 73,
+      "incomingCitationCount": 74,
       "searchText": "atmospheric neutrino up scattering explanation of lz 2026 excess instead of halo dark matter an atmospheric neutrino up scatters on a nucleus to create a new massive state the kinematic threshold removes lower energy recoils while leaving an isolated high energy event the incoming particle is an atmospheric neutrino rather than galactic dark matter 2609 04185 sk jeesun anirban majumdar atmospheric neutrino upscattering sterile state scalar mediator neutrino neutrino initiated recoils neutrino recoils atmospheric exotic ν"
     },
     "2609.04186": {
@@ -1889,9 +1903,10 @@
         "2611.01158",
         "2611.15957",
         "2611.22890",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 88,
+      "incomingCitationCount": 89,
       "searchText": "axion portal dark matter and the lux zeplin high recoil event a momentum dependent pseudoscalar interaction produces elastic nuclear recoils without relying on an inelastic state change a light pseudoscalar mediator embeds the operator in an axion portal model shows how elastic scattering can still favor high recoil when the interaction is momentum suppressed at low energy 2609 04186 james unwin axion portal pseudoscalar elastic scattering thermal freeze out elastic elastic high recoil dm elastic dm hard scattering spectra"
     },
     "2609.04673": {
@@ -1965,9 +1980,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 70,
+      "incomingCitationCount": 71,
       "searchText": "exothermic and endothermic inelastic dark matter interpretations at lz sideband constraints and future prospects the paper compares down scattering which can make a sharp recoil feature with broader endothermic spectra and uses the empty high energy sideband to separate and constrain them a bridge between the two inelastic coasts and the strongest current spectral discriminant 2609 04673 james b dent jayden l newstead exothermic dm endothermic dm sideband spectral shape comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.05204": {
@@ -2046,9 +2062,10 @@
         "2611.15957",
         "2611.16689",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 75,
+      "incomingCitationCount": 76,
       "searchText": "exothermic dark matter at lz a heavier dark state down scatters and releases a 0 5 1 mev splitting allowing 30 200 gev dark matter to make a high energy recoil the model predicts still higher energy events in argon and germanium a concrete dark photon realization of down scattering with multi target predictions 2609 05204 carlos henrique de lima exothermic dm dark photon freeze in argon and germanium exothermic exothermic dm exothermic dm down scattering"
     },
     "2609.05291": {
@@ -2167,9 +2184,10 @@
         "2611.15957",
         "2611.16553",
         "2611.34438",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 62,
+      "incomingCitationCount": 63,
       "searchText": "exothermic dark matter and the 248 kev nuclear recoil in lux zeplin the authors model the candidate as exothermic downscattering of an excited pseudo dirac state arguing that its rate is comparatively insensitive to the halo escape speed and predicting several argon events per tonne year near 250 kev an exothermic benchmark with an argon discriminator and a long lived excited state requirement 2609 06153 howard baer vernon barger exothermic dm pseudo dirac dm dark photon argon test exothermic exothermic dm exothermic dm down scattering"
     },
     "2609.06171": {
@@ -2216,9 +2234,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 43,
+      "incomingCitationCount": 44,
       "searchText": "inelastic dark matter and baryon flavor symmetry in light of lux zeplin lz experiment the author embeds tev scale inelastic dark matter in a broken baryon flavor gauge symmetry and identifies parameters that reproduce the lz recoil and relic density while satisfying existing collider and indirect detection bounds connects the required splitting to baryon flavor and predicts a relatively light weakly coupled gauge boson 2609 06171 hyun min lee baryon flavor pseudo dirac dm z prime relic density endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.06571": {
@@ -2411,9 +2430,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 41,
+      "incomingCitationCount": 42,
       "searchText": "lz nuclear recoil excess from boosted light magnetic dipole dipole dark matter the authors argue that boosted light dark sector particles with magnetic dipole dipole scattering can harden the recoil spectrum reduce the unwanted low energy rate and reproduce the lz candidate with masses extending to the gev scale uses a boosted population to rescue a momentum dependent elastic spectrum without tev halo dark matter 2609 06756 jin han liang zuowei liu van que tran yongheng xu boosted dm magnetic dipole momentum dependence light dark sector boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.06760": {
@@ -2598,9 +2618,11 @@
         "2611.15957",
         "2611.16553",
         "2611.35653",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677",
+        "2612.16001"
       ],
-      "incomingCitationCount": 53,
+      "incomingCitationCount": 55,
       "searchText": "high energy nuclear recoils from boosted dark matter for the lz 248 kev event beyond the halo dependent high velocity tail the authors propose light boosted dark matter whose energy is set by dark sector masses using either momentum dependent elastic scattering or near threshold inelastic scattering to confine recoils away from both lz sidebands replaces the uncertain halo tail with a boosted flux and sharply defined recoil endpoints 2609 06890 haider alhazmi doojin kim kyoungchul kong jong chul park seodong shin boosted dm recoil endpoints pseudoscalar mediator multi target tests boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.06909": {
@@ -2651,9 +2673,10 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 47,
+      "incomingCitationCount": 48,
       "searchText": "inelastic b l scalar dark matter and the lux zeplin event the authors show that an inelastic scalar in a gauged b l model can match the event near a resonant thermal relic region and predict a gauge boson resonance that can test the required coupling and mass scale a resonant scalar dark matter explanation with a linked collider target 2609 06909 nobuchika okada osamu seto b l gauge symmetry scalar dm resonant annihilation collider test endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.07138": {
@@ -2759,9 +2782,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 46,
+      "incomingCitationCount": 47,
       "searchText": "pseudo dirac inelastic dark matter in the leptophobic u 1 b model confronting the lux zeplin high recoil event with collider searches the authors use gauged baryon number to generate both dark state stability and an off diagonal current identifying lz compatible thermal benchmarks whose mediator lies close to current or projected dijet search reach an over constrained leptophobic construction that can be tested with run 3 and hl lhc dijet data 2609 07225 xin yu du wenjie huang keping xie gauged baryon number pseudo dirac dm dijet search thermal relic endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.07451": {
@@ -2815,9 +2839,11 @@
         "2610.32747",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677",
+        "2612.16001"
       ],
-      "incomingCitationCount": 50,
+      "incomingCitationCount": 52,
       "searchText": "lz nuclear recoil event from inelastic singlet doublet scalar dark matter the authors study mixed singlet doublet scalar dark matter and find regions consistent with the relic abundance and elastic limits that also yield an endothermic recoil rate and energy compatible with the lz candidate broadens electroweak doublet explanations through scalar singlet mixing 2609 07451 disha bandyopadhyay debasish borah pankaj borah singlet doublet scalar electroweak dm relic density inelastic scattering electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.07742": {
@@ -2863,9 +2889,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677"
       ],
-      "incomingCitationCount": 42,
+      "incomingCitationCount": 43,
       "searchText": "boosted dark particles and the lz nuclear recoil event the authors interpret the event as elastic scattering of a boosted dark sector particle with momentum dependent pseudoscalar interactions predicting little annual modulation no leading argon signal and complementary recoils in spinful light nuclei a boosted elastic alternative with target and modulation signatures distinct from halo inelastic dark matter 2609 07742 kristjan kannike martti raidal alessandro strumia boosted particles pseudoscalar coupling target complementarity annual modulation boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.07800": {
@@ -2930,9 +2957,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 61,
+      "incomingCitationCount": 62,
       "searchText": "inelastic singlet doublet fermion dark matter in light of the 248 kev lz event the authors use a singlet doublet fermion sector in which majorana splitting suppresses elastic z exchange while retaining endothermic scattering and connect the splitting mechanism to a scalar triplet that also generates neutrino masses links an electroweak inelastic fit to a type ii seesaw origin for neutrino mass 2609 07800 debasish borah sujit kumar sahoo narendra sahu shashwat sharma singlet doublet fermion pseudo dirac dm type ii seesaw z exchange electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.07807": {
@@ -3013,9 +3041,10 @@
         "2611.16689",
         "2611.21737",
         "2611.16553",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 77,
+      "incomingCitationCount": 78,
       "searchText": "not so good νs for higgsino dark matter as lz excess stringent limits from super kamiokande and icecube the authors use atmospheric neutrino measurements from super kamiokande and icecube to constrain higgsinos captured in the sun reporting a lower splitting bound near 557 kev that disfavors standard halo higgsino explanations of the lz event an independent solar neutrino challenge to both thermal and nonthermal higgsino interpretations 2609 07807 debajit bose akash kumar saha deep jyoti das rinchen sherpa abhijeet singh durba ghosh jaya doliya subhadip bouri biprajit mondal ranjini mondol nirmal raj ranjan laha super kamiokande icecube solar capture higgsino tension electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.07811": {
@@ -3082,9 +3111,10 @@
         "2611.15957",
         "2611.21737",
         "2611.16553",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 63,
+      "incomingCitationCount": 64,
       "searchText": "higgsino dark matter interpretation of the lz high recoil event in the gnmssm with tev scale gauginos the authors show that higgsino singlino mixing in the gnmssm can produce sub mev neutralino splittings with multi tev rather than ultraheavy gauginos and present relic compatible benchmarks fitting the lz likelihood realizes the higgsino like recoil with accessible gaugino scales pending a dedicated solar capture test 2609 07811 subhadip bisal junjie cao fei li gnmssm higgsino singlino mixing tev gauginos coannihilation electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.08712": {
@@ -3135,9 +3165,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 47,
+      "incomingCitationCount": 48,
       "searchText": "from lux zeplin to colliders probing higgsino dark matter the authors trace the 1 1 tev higgsino interpretation to a nearly degenerate chargino with a sub centimeter track finding current lhc searches insensitive but identifying tracklet reach at future hadron and muon colliders translates the lz motivated higgsino spectrum into a short track collider signature 2609 08712 kingman cheung sin kyu kang ranjeet kumar chargino tracklet hl lhc muon collider higgsino test electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.08893": {
@@ -3184,9 +3215,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 43,
+      "incomingCitationCount": 44,
       "searchText": "alp mediated inelastic dark matter and the lux zeplin high recoil candidate event lz230616 the authors model two majorana states coupled through a gluonic axionlike mediator and find a narrow lz compatible spectrum near 350 gev and a 330 kev splitting while noting the large coupling product and strong halo cutoff sensitivity combines endothermic kinematics with a momentum dependent axion portal and exposes its main consistency tests 2609 08893 guan wen yuan bo zhang wen yu cao lei feng ruizhi yang axionlike mediator majorana dm momentum dependence halo sensitivity endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.08993": {
@@ -3290,9 +3322,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 49,
+      "incomingCitationCount": 50,
       "searchText": "endothermic dark matter with a light dark photon and the lux zeplin high energy nuclear recoil candidate the authors jointly scan the lz energy likelihood and relic density for endothermic dark matter with a light kinetically mixed dark photon finding tev masses and few hundred kev splittings while highlighting late time excited state constraints a likelihood based dark photon fit whose viability depends on depleting the long lived excited state 2609 09015 pengxuan zhu giovani dalla valle garcia xuan gong wang anthony w thomas martin j white light dark photon global scan relic density excited state cosmology endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.09037": {
@@ -3331,9 +3364,10 @@
         "2610.25925",
         "2610.27105",
         "2611.01158",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 35,
+      "incomingCitationCount": 36,
       "searchText": "neutron disappearance and the lz nuclear recoil event the authors interpret the recoil as disappearance of a bound xenon neutron either spontaneously or through a dark matter induced reaction and derive quiet event fractions oxygen constraints and line like behavior near threshold a nuclear disappearance alternative that can be tested through target dependence and accompanying activity 2609 09037 mohammad aghaie alessandro strumia neutron disappearance nuclear de excitation oxygen constraint xenon lines absorption absorption nucleon disappearance absorption disappearance rest mass recoil"
     },
     "2609.09107": {
@@ -3381,9 +3415,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.34438"
+        "2611.34438",
+        "2612.13677"
       ],
-      "incomingCitationCount": 44,
+      "incomingCitationCount": 45,
       "searchText": "for whom the xenon recoils magnetic inelastic dark baryons the authors construct composite dark baryon dark matter with an inelastic magnetic transition find that tev scale masses and 100 500 kev splittings can fit the lz event across several halo models and predict an accompanying photon signal for some recoils a composite magnetic inelastic explanation with a coincident photon discriminator 2609 09107 pouya asadi austin batz patrick j fox samuel d homiller graham d kribs magnetic inelastic dm dark baryons transition dipole coincident photon endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.09136": {
@@ -3500,9 +3535,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 62,
+      "incomingCitationCount": 63,
       "searchText": "mixing suppressed inelastic dark matter a minimal model for the lz 248 kev event the authors use singlet doublet mixing to suppress the z mediated inelastic rate without pushing the splitting deep into the halo tail and study relic abundance solar capture cooling and icecube limits near the thermal endpoint trades extreme threshold suppression for mixing suppression while retaining correlated solar and relic tests 2609 09138 seung j lee taewook youn singlet doublet fermion mixing suppression solar capture coannihilation electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.09230": {
@@ -3612,9 +3648,10 @@
         "2611.15957",
         "2611.21737",
         "2611.16553",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 68,
+      "incomingCitationCount": 69,
       "searchText": "heavy higgsino interpretation of the lz event the author jointly fits the lz recoil and empty high energy sideband for pure higgsino dark matter then incorporates solar capture limits and identifies an ultraheavy nonthermal region as the surviving interpretation sideband and icecube constraints push a pure higgsino explanation toward a nonthermally produced ultraheavy state 2609 09385 kevin langhoff heavy higgsino solar capture high energy sideband nonthermal cosmology electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.10453": {
@@ -3660,9 +3697,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.34438"
+        "2611.34438",
+        "2612.13677"
       ],
-      "incomingCitationCount": 42,
+      "incomingCitationCount": 43,
       "searchText": "transition magnetic dipole dark matter and the lz230616 high recoil candidate the author fits an endothermic transition dipole model while accounting for the excited state s detector scale flight and delayed photon and compares the preferred regions with indirect detection bounds a correlated delayed photon offers a detector level test while thermal benchmark fits face strong gamma ray tension 2609 10453 yuxuan he transition magnetic dipole delayed photon sideband likelihood h e s s constraints endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.10491": {
@@ -3714,9 +3752,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16689",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 48,
+      "incomingCitationCount": 49,
       "searchText": "inelastic dark matter and high energy recoil signatures in lz the authors use two component inelastic dark matter to explain the high recoil event in both exothermic and endothermic regimes emphasizing that down scattering can avoid reliance on the halo tail and reduce solar neutrino tension exothermic kinematics can populate the high recoil region with a smaller cross section and weaker icecube bounds 2609 10491 zi tong fan hong jian he yu chen wang yue zhao two component dark matter exothermic scattering endothermic scattering icecube constraints exothermic exothermic dm exothermic dm down scattering"
     },
     "2609.10504": {
@@ -3751,9 +3790,10 @@
         "2610.27105",
         "2610.32747",
         "2611.01158",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 31,
+      "incomingCitationCount": 32,
       "searchText": "can elastic neutrino scattering account for the lz230616 event the authors test standard model and exotic elastic neutrino scattering explanations including dark matter sourced neutrinos and primordial black hole evaporation against recoil kinematics lower energy events and external bounds elastic neutrino scattering cannot reproduce the isolated event in any of the scenarios examined 2609 10504 ayan chattaraj anirban majumdar dimitrios k papoulias rahul srivastava coherent neutrino scattering exotic neutrino flux primordial black holes spectral constraints neutrino neutrino initiated recoils neutrino recoils atmospheric exotic ν"
     },
     "2609.10636": {
@@ -3842,9 +3882,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 40,
+      "incomingCitationCount": 41,
       "searchText": "generalized chiral u 1 b l with inelastic scalar dark matter for the lz 248 kev event the authors embed endothermic scalar scattering in a generalized chiral u 1 b l model identifying relic density compatible parameter space and complementary collider probes of the mediator connects a small inelastic splitting and the high recoil kinematics to a testable chiral gauge model 2609 10827 ranjeet kumar hemant kumar prajapati inelastic scalar dm chiral b l z prime collider tests endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.11241": {
@@ -3917,9 +3958,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677"
       ],
-      "incomingCitationCount": 41,
+      "incomingCitationCount": 42,
       "searchText": "cosmic ray boosted dark matter with momentum dependent interactions can explain the lz 248 kev event the authors combine a cosmic ray boosted dark matter flux with momentum dependent nonrelativistic operators finding that mathcal o 6 and mathcal o 10 can peak the xenon recoil spectrum near 248 kev produces a hard event centered spectrum without relying on the galactic halo s fastest particles 2609 11600 matti heikinheimo niklas zimmermann cosmic ray boosted dm momentum dependence nonrelativistic eft spectral peak boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.11833": {
@@ -4013,9 +4055,10 @@
         "2610.25925",
         "2610.27105",
         "2611.01158",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 21,
+      "incomingCitationCount": 22,
       "searchText": "nuclear recoils from invisible neutron pair annihilation and the lz event the authors interpret the candidate as bound neutron pair annihilation into an invisible scalar producing isotope dependent recoil lines and at the lz motivated mass additional lower energy xenon recoils with electromagnetic or neutron signals turns the event into a nuclear disappearance line with isotope and companion signal cross checks 2609 12045 junseok lee fuminobu takahashi yu dai tsai neutron pair annihilation invisible scalar monoenergetic recoil isotope tests absorption absorption nucleon disappearance absorption disappearance rest mass recoil"
     },
     "2609.13038": {
@@ -4124,9 +4167,10 @@
         "2611.15957",
         "2611.33787",
         "2611.34438",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677"
       ],
-      "incomingCitationCount": 36,
+      "incomingCitationCount": 37,
       "searchText": "boosted or inelastic discriminating interpretations of the lz 248 kev event the authors compare boosted and endothermic explanations using common effective operators finding that inelastic spectra naturally suppress low energy recoils while boosted spectra require strong momentum dependence to do so the full recoil spectrum not just the 248 kev event can separate boosted from inelastic interpretations 2609 14799 satyabrata mahapatra partha kumar paul boosted dark matter inelastic dark matter effective operators spectral discrimination comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.15027": {
@@ -4279,9 +4323,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 29,
+      "incomingCitationCount": 30,
       "searchText": "effect of inelastic scalar dark matter in hidden u 1 scenario after the lz nuclear recoil the authors realize endothermic scalar scattering in a broken hidden u 1 model identify parameters that reproduce the relic abundance and event and compare the required dark photon kinetic mixing with beam dump and collider limits turns the recoil fit into a target for dark photon searches at lifetime and energy frontier experiments 2609 15600 arindam das takaaki nomura hidden u 1 scalar dark matter dark photon kinetic mixing endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.15634": {
@@ -4309,9 +4354,10 @@
         "2610.18974",
         "2610.21041",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 24,
+      "incomingCitationCount": 25,
       "searchText": "xenon isotope filtering at the kinematic edge of inelastic dark matter the authors resolve the event motivated endothermic rate isotope by isotope and show that small xenon mass differences are amplified near the galactic speed cutoff materially changing the predicted isotope fractions and window rate shows that effective single isotope xenon approximations can distort predictions near the 248 kev kinematic edge 2609 15634 waqas ahmed ammara ahmad mansoor ur rehman xenon isotopes kinematic edge helm form factor halo tail comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.15714": {
@@ -4483,9 +4529,10 @@
         "2610.27105",
         "2610.28731",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 36,
+      "incomingCitationCount": 37,
       "searchText": "inferring dark matter masses and interactions from high recoil energy events in lux zeplin the authors infer masses splittings and interaction classes directly from the event and empty lower energy region finding disconnected endothermic and exothermic solutions while elastic fits require momentum or spin dependent interactions a model independent posterior exposes which kinematic regimes survive the event and the missing low energy sideband 2609 15985 stefano palmisano michele tammaro andrea tesi bayesian inference two body kinematics sideband absence nonrelativistic operators comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.16529": {
@@ -4575,9 +4622,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 33,
+      "incomingCitationCount": 34,
       "searchText": "cosmological constrained axion portal inelastic dark matter for the lz event the authors track both states of axion portal inelastic dark matter through the early universe and show that the interaction s lorentz structure selects whether today s recoil spectrum is dominated by endothermic up scattering or exothermic down scattering links the event s scattering direction to the cosmological excited state abundance with annual modulation and collider searches as discriminants 2609 17412 haipeng an fei gao jia liu minghao liu changlong xu axion like mediator excited state relic fraction dark sector conversion annual modulation endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.17935": {
@@ -4602,9 +4650,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 21,
+      "incomingCitationCount": 22,
       "searchText": "galactic endothermic production and exothermic detection of excited dark matter implications for lux zeplin the author proposes a two step galactic mechanism in which fast ground state particles endothermically self scatter into an excited population whose exothermic scattering on xenon can produce an order one event count near the candidate energy for tev scale dark matter and sub mev splittings builds the excited component inside the present day halo then releases its splitting through exothermic xenon recoils 2609 17935 chuan yang xing excited dark matter galactic self scattering exothermic detection light scalar mediator exothermic exothermic dm exothermic dm down scattering"
     },
     "2609.18564": {
@@ -4688,9 +4737,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 19,
+      "incomingCitationCount": 20,
       "searchText": "endothermic z portal dark matter lz lhc complementarity the authors realize endothermic majorana dark matter in a gauged b l portal where resonant coannihilation fixes a lower coupling bound while dilepton resonance searches at the lhc impose an upper bound on the event compatible parameter space turns the recoil fit into a near term collider target through complementary relic density and z resonance constraints 2609 21011 nobuchika okada digesh raut endothermic dark matter z portal b l gauge symmetry lhc complementarity endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.21444": {
@@ -4714,9 +4764,10 @@
         "2610.18974",
         "2610.27105",
         "2611.01158",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 20,
+      "incomingCitationCount": 21,
       "searchText": "the high velocity dark matter halo of the milky way in light of the lz 248 kev event the author uses illustristng and fire milky way analogues to quantify the fastest local dark matter finding a broad but standard halo model centered maximum speed range and illustrating how a shorter tail reshapes endothermic fits near the kinematic boundary makes the event a probe of the galactic speed cutoff while showing that halo co rotation does not simply lower the fastest laboratory frame particles 2609 21444 ciaran a j o hare high velocity halo tail milky way simulations inelastic dark matter annual modulation comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.21823": {
@@ -4773,9 +4824,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 19,
+      "incomingCitationCount": 20,
       "searchText": "resurrecting electroweak dark matter via type ii seesaw in light of recent lz event the authors add a type ii seesaw scalar triplet to inelastic electroweak doublet dark matter using it both to generate the recoil scale splitting and to open annihilation channels that permit heavier masses with weaker solar capture tension revives an electroweak inelastic interpretation by linking the required splitting and relic abundance to the same triplet that generates neutrino masses 2609 22063 partha kumar paul sujit kumar sahoo narendra sahu shashwat sharma inert lepton doublet type ii seesaw solar capture neutrino mass electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.22739": {
@@ -4901,9 +4953,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2612.04498"
+        "2612.04498",
+        "2612.13677"
       ],
-      "incomingCitationCount": 20,
+      "incomingCitationCount": 21,
       "searchText": "a closer look at the lz 248 kev event through the lens of cosmic ray boosted dark matter the authors calculate cosmic ray production propagation and xenon scattering with relativistic kinematics finding that a spin dependent pseudoscalar interaction can populate the event window without filling the lower energy sideband a roughly 300 mev pseudoscalar mediator makes a cosmic ray boosted explanation viable beyond the contact limit 2609 24982 bhavesh chauhan soham sahasrabuddhe manibrata sen cosmic ray boosted dm spin dependent scattering pseudoscalar mediator relativistic kinematics boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
     },
     "2609.24988": {
@@ -4928,9 +4981,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.33787"
+        "2611.33787",
+        "2612.13677"
       ],
-      "incomingCitationCount": 21,
+      "incomingCitationCount": 22,
       "searchText": "interpreting the lz 248 kev event using dark qcd the authors split the lightest baryon of a confining dark qcd theory into two majorana states through a dimension ten operator and fit endothermic scattering through a leptophobic baryon number vector mediator a composite dark baryon benchmark matches the recoil while remaining compatible with solar neutrino and dijet bounds 2609 24988 francesco sannino jessica turner dark qcd composite dark baryon majorana splitting leptophobic vector endothermic other endothermic dm endothermic dm up scattering"
     },
     "2609.25114": {
@@ -5099,9 +5153,10 @@
         "2610.25925",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 12,
+      "incomingCitationCount": 13,
       "searchText": "inelastic dark matter mediated by natural dark photon the authors generate sub mev splitting in a complex scalar dark matter pair together with naturally small dark photon kinetic mixing then use exothermic nuclear downscattering to fit the event with a reduced interaction strength kinematic enhancement from exothermic scattering lets the dark photon benchmark target the lz event while weakening its solar neutrino tension 2609 28415 jie tang pei hong gu dark photon exothermic dark matter loop induced kinetic mixing icecube constraint exothermic exothermic dm exothermic dm down scattering"
     },
     "2609.28616": {
@@ -5139,9 +5194,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 14,
+      "incomingCitationCount": 15,
       "searchText": "heavy higgsino dark matter at the scale of the vanishing higgs quartic the event specific limit of this high scale supersymmetry construction uses 100 1000 tev higgsinos roughly 10 7 gev majorana gauginos and a 330 480 kev splitting with low reheat freeze in supplying the relic abundance a much heavier nonthermal higgsino can evade the sideband and solar problems of the thermal benchmark while retaining a link to the scale where the higgs quartic vanishes 2609 28740 james unwin pev higgsino high scale supersymmetry boltzmann suppressed freeze in vanishing higgs quartic electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.28819": {
@@ -5215,9 +5271,10 @@
         "2610.25925",
         "2610.27105",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 11,
+      "incomingCitationCount": 12,
       "searchText": "escaping solar capture majoron mediated elastic dark matter for the lz 248 kev event a light majoron mediates elastic scattering through the momentum dependent o6 operator fitting the high recoil candidate without filling lower energy bins a scotogenic completion links the portal to neutrino mass and suppresses solar capture an elastic momentum dependent portal can reproduce the event while using its spin structure and kinematics to avoid the strongest solar neutrino constraint 2609 32435 salvador centelles chulia ayan chattaraj rahul srivastava surabhi srivastava majoron mediator elastic pseudoscalar scattering scotogenic dark matter solar capture elastic elastic high recoil dm elastic dm hard scattering spectra"
     },
     "2609.33869": {
@@ -5277,9 +5334,10 @@
         "2611.01158",
         "2611.15957",
         "2611.16553",
-        "2611.35653"
+        "2611.35653",
+        "2612.13677"
       ],
-      "incomingCitationCount": 11,
+      "incomingCitationCount": 12,
       "searchText": "the lz event with a two state dark matter halo after reproducing the published lz inference the paper adds a surviving excited state halo fraction and finds that even small fractions can make exothermic scattering dominate sharply lowering the cross section inferred from the candidate the event level inference changes qualitatively when both dark states populate the halo so one state limits cannot be applied unchanged 2609 35650 vinicius oliveira two state halo excited state fraction likelihood reconstruction exothermic dominance comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.35737": {
@@ -5292,9 +5350,10 @@
         "2610.18234",
         "2610.25423",
         "2610.27105",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 9,
+      "incomingCitationCount": 10,
       "searchText": "gaia meets lz a high velocity tail tale sign for dark matter a gaia informed milky way model has a lower escape speed and thinner high velocity tail than the standard halo pushing the endothermic fit toward larger cross sections and smaller splittings while leaving exothermic scattering comparatively stable galactic phase space assumptions materially reshape the endothermic interpretation and the large magellanic cloud can reopen part of the high speed tail 2609 35737 anirban das subhabrata majumdar manibrata sen amogh srivastav gaia halo model high velocity tail large magellanic cloud astrophysical uncertainty comparisons comparisons systematics comparisons sidebands halos nuclei"
     },
     "2609.36184": {
@@ -5374,9 +5433,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.21737"
+        "2611.21737",
+        "2612.13677"
       ],
-      "incomingCitationCount": 11,
+      "incomingCitationCount": 12,
       "searchText": "constraints on complex electroweak wimps from solar capture the authors generalize solar capture energy loss and annihilation from higgsinos to scalar and fermionic electroweak multiplets finding that icecube requires splittings above roughly 350 kev for higher representations up to 100 tev with thermal freeze out and a standard halo this excludes most electroweak multiplet explanations of the event but an lmc enhanced high speed tail can lift the lz preferred splitting above the solar bound for many multiplets 2609 38316 juan p luengas maxim pospelov harikrishnan ramani solar capture electroweak multiplets icecube large magellanic cloud electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2609.39529": {
@@ -5433,9 +5493,10 @@
         "2610.27105",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 8,
+      "incomingCitationCount": 9,
       "searchText": "inelastic dark matter from a higher dimensional operator the lux zeplin high recoil event and thermal relic a fermionic dark sector uses one dimension six standard model operator and a small soft symmetry breaking term to generate endothermic scattering concentrated at high xenon recoil energy for roughly 0 2 1 tev dark matter the construction can fit the lz event while producing the observed thermal relic abundance without tuning the inelastic splitting by hand 2610 00645 debajyoti choudhury jaydeb das divya sachdeva dimension six operator endothermic scattering thermal relic soft symmetry breaking endothermic other endothermic dm endothermic dm up scattering"
     },
     "2610.01613": {
@@ -5536,9 +5597,10 @@
         "2610.25423",
         "2610.27105",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 6,
+      "incomingCitationCount": 7,
       "searchText": "a scalar extended rm u 1 l mu l tau explanation of the lux zeplin 248 kev excess the authors extend a gauged lepton flavor model with two complex scalars so that symmetry breaking creates a small dark matter mass splitting and enables endothermic xenon scattering at the lz recoil energy realizes the recoil in a scalar u 1 model and maps the event compatible parameter space against relic density and phenomenological constraints 2610 12443 dipankar pradhan abhik sarkar scalar dark matter endothermic scattering u 1 l mu l tau trilinear mass splitting endothermic other endothermic dm endothermic dm up scattering"
     },
     "2610.13930": {
@@ -5566,17 +5628,19 @@
       "citedBy": [
         "2610.13930",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 3,
+      "incomingCitationCount": 4,
       "searchText": "a comprehensive interpretation of the lz high energy recoil event a minimal u 1 b dark sector and its experimental tests the author studies endothermic dark matter scattering through an anomaly free gauged baryon number mediator identifying regions that reproduce the lz recoil while satisfying relic density and collider constraints connects the candidate to a correlated parameter space testable with further xenon exposure lhc dijet searches and solar dark matter annihilation at icecube 2610 14188 mattia di mauro gauged baryon number endothermic scattering thermal relic dijet and solar tests endothermic other endothermic dm endothermic dm up scattering"
     },
     "2610.15557": {
       "citedBy": [
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 2,
+      "incomingCitationCount": 3,
       "searchText": "modular s 4 inverse seesaw at the lz high recoil frontier the authors connect a modular s 4 inverse seesaw flavor construction to a separate singlet pseudo dirac dark sector finding flavor compatible points with a few hundred kev splitting and endothermic xenon recoils uses a common modular parameter to link lepton flavor and the dark sector splitting with an exploratory recoil likelihood favoring the lz oriented kinematic boundary 2610 15557 waqas ahmed vasileios basiouris george k leontaris modular s4 symmetry inverse seesaw pseudo dirac dark matter endothermic scattering endothermic other endothermic dm endothermic dm up scattering"
     },
     "2610.16156": {
@@ -5615,9 +5679,10 @@
         "2610.29335",
         "2611.01158",
         "2611.15957",
-        "2611.29197"
+        "2611.29197",
+        "2612.13677"
       ],
-      "incomingCitationCount": 5,
+      "incomingCitationCount": 6,
       "searchText": "testing the inelastic dark matter interpretation of the lz event with heavy element experiments the authors test endothermic dark matter against the lz recoil by varying the high speed halo tail and identify heavy element paleo detectors and luminous decay searches as complementary ways to measure the mass and splitting the signal fit and viability of the thermal higgsino depend strongly on unresolved high velocity structure while heavy nuclei can probe most of the event favored parameter space and break parameter degeneracies 2610 21041 peter w graham juan p luengas harikrishnan ramani samuel s y wong endothermic dark matter high velocity halo tail large magellanic cloud heavy element targets luminous detection endothermic other endothermic dm endothermic dm up scattering"
     },
     "2610.23713": {
@@ -5633,9 +5698,10 @@
         "2610.18974",
         "2611.01158",
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 4,
+      "incomingCitationCount": 5,
       "searchText": "exothermic dark matter with a dark higgs the lz 248 kev event and the galactic center excess the authors explain the lz recoil with exothermic down scattering in a dark u 1 model whose dark higgs generates both the dark photon mass and the splitting between dark matter states a computed excited state fraction leaves two event fitting branches cosmic microwave background limits disfavor the lighter branch while the heavier branch can also fit the southern sky galactic center gamma ray excess for a nearby dark higgs mass 2610 25423 jinheung kim jongkuk kim pyungwon ko dark photon dark higgs exothermic scattering excited state abundance galactic center gamma rays exothermic exothermic dm exothermic dm down scattering"
     },
     "2610.25925": {
@@ -5674,22 +5740,26 @@
     "2610.32747": {
       "citedBy": [
         "2610.13930",
-        "2611.15957"
+        "2611.15957",
+        "2612.13677"
       ],
-      "incomingCitationCount": 2,
+      "incomingCitationCount": 3,
       "searchText": "heavy sterile fermions from the atmosphere lz limits on neutrino up scattering using the released high recoil lz spectrum the authors derive limits on atmospheric neutrino up scattering into a heavy sterile fermion for vector axial vector scalar and dipole interactions and test whether the 248 kev event can be accommodated the lower energy null region yields new constraints above roughly 50 mev fitting the isolated event requires near nonperturbative scalar vector or axial couplings while the dipole case fits poorly 2610 32747 d aristizabal sierra v de romeri d k papoulias i m shoemaker atmospheric neutrinos heavy sterile fermions neutrino up scattering mediator constraints neutrino neutrino initiated recoils neutrino recoils atmospheric exotic ν"
     },
     "2611.01158": {
       "citedBy": [
         "2611.15957",
-        "2611.16553"
+        "2611.16553",
+        "2612.13677"
       ],
-      "incomingCitationCount": 2,
+      "incomingCitationCount": 3,
       "searchText": "exothermic higgs portal from lux zeplin recoil to gamma rays the authors interpret the lz recoil with two nearly degenerate real scalars from a complex higgs portal field whose long lived excited component down scatters exothermically while sharing the thermal relic abundance the scenario predicts correlated nuclear recoils sub mev photons from excited state decay and gev scale annihilation emission that can be tested with other targets and gamma ray observations 2611 01158 subhojit roy jure zupan exothermic dark matter higgs portal thermal relic gamma rays indirect detection exothermic exothermic dm exothermic dm down scattering"
     },
     "2611.15957": {
-      "citedBy": [],
-      "incomingCitationCount": 0,
+      "citedBy": [
+        "2612.13677"
+      ],
+      "incomingCitationCount": 1,
       "searchText": "the curious case of anapole dark matter at lz minimal elastic and testable the authors interpret the isolated recoil with elastic majorana dark matter whose anapole interaction hardens the nuclear recoil spectrum through its momentum dependence a roughly 300 gev thermal benchmark fits the event while predicting additional lower energy recoils that the full lz exposure and xlzd can test 2611 15957 sourav bera suvam maharana poulami mondal anapole dark matter majorana fermion momentum dependent scattering thermal relic low energy recoil prediction elastic elastic high recoil dm elastic dm hard scattering spectra"
     },
     "2611.16689": {
@@ -5698,8 +5768,10 @@
       "searchText": "dark matter evolution in stellar objects a boltzmann transport approach the authors evolve captured dark matter in energy and angular momentum with a boltzmann transport equation then apply it to the inelastic higgsino interpretation of the lz event thermal motion in the sun opens capture channels absent for stationary nuclei and strengthens the allowed mass splitting bound by tens of kev 2611 16689 yen hsun lin meng ru wu seokhoon yun inelastic higgsino solar capture boltzmann transport nonthermal distribution mass splitting constraint electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2611.21737": {
-      "citedBy": [],
-      "incomingCitationCount": 0,
+      "citedBy": [
+        "2612.13677"
+      ],
+      "incomingCitationCount": 1,
       "searchText": "thermal composite dark matter at lz the authors identify stable composite higgs fermion resonances whose split neutral states provide a thermal inelastic interpretation through an off diagonal coupling to the z boson electroweak strong sector and mixed regimes connect the relic abundance to event fitting masses and splittings while remaining compatible with solar sideband and gamma ray tests 2611 21737 dario buttazzo andrea di lecce roberto franceschini giulio marino paolo panci composite higgs pseudo dirac dark matter inelastic z coupling thermal relic solar capture electroweak electroweak inelastic dm electroweak dm split states weak currents"
     },
     "2611.22890": {
@@ -5710,8 +5782,10 @@
       "searchText": "scalar inelastic scattering of pseudo majorana dark matter through a radion portal the authors interpret the recoil with pseudo majorana dark matter whose radion mediated scalar transition suppresses elastic scattering while endothermic kinematics remove low energy events a tev scale thermal benchmark with a 340 kev splitting fits the accepted count and can be tested through collider diphotons and solar neutrino searches 2611 22890 ruifeng leng kirtimaan a mohan keping xie hong hao zhang radion portal pseudo majorana dark matter scalar transition thermal relic collider projection endothermic other endothermic dm endothermic dm up scattering"
     },
     "2611.16553": {
-      "citedBy": [],
-      "incomingCitationCount": 0,
+      "citedBy": [
+        "2612.13677"
+      ],
+      "incomingCitationCount": 1,
       "searchText": "inelastic scalar dark matter in a gauged u 1 b l model and its lz phenomenology a gauged b l model splits a scalar into two states the authors fit the candidate with up scattering of the lighter state and find that the lifetime needed for down scattering suppresses the competing recoil rate in this model the fit favors up scattering for mass splittings of roughly 376 497 kev with the high speed halo population affecting the preferred range 2611 16553 changjie dai linyun he yonghua wang wei chao inelastic scalar dark matter b l portal heavy state lifetime large magellanic cloud thermal relic endothermic other endothermic dm endothermic dm up scattering"
     },
     "2611.29197": {
@@ -5748,6 +5822,16 @@
       "citedBy": [],
       "incomingCitationCount": 0,
       "searchText": "cosmological implications of the lux zeplin event for boosted dark matter annihilations of a heavier dark matter component produce relativistic lighter particles that scatter from xenon of three interactions tested the scalar pseudoscalar benchmark gives the smallest ratio of low to high energy recoils using the recoil motivated benchmarks the authors predict suppressed small scale structure and shifts in the cosmic dawn 21 cm spectrum their forecast finds that ska1 low could distinguish the signal for only part of the parameter space 2612 04498 rouzbeh rouzbehi min sub lee jeong han kim kyoungchul kong jong chul park two component dark matter annihilation produced flux scalar pseudoscalar interaction small scale structure 21 cm forecasts lz sidebands boosted boosted nonstandard fluxes boosted non virial non virial projectiles"
+    },
+    "2612.13677": {
+      "citedBy": [],
+      "incomingCitationCount": 0,
+      "searchText": "one event many interpretations dark matter scenarios for the lz high energy nuclear recoil using a binned likelihood reconstructed from public lz data the authors compare elastic endothermic and exothermic explanations of the 248 kev event and derive 90 confidence regions for the interactions they test the fit disfavors coherent scalar and vector elastic explanations and sets coupling limits on them spin dependent elastic interactions and several inelastic scenarios can fit the event the quoted significances are local 2612 13677 ayan chattaraj anirban majumdar dimitrios k papoulias rahul srivastava elastic and inelastic scattering heavy mediators feldman cousins intervals lz recoil likelihood comparisons comparisons systematics comparisons sidebands halos nuclei"
+    },
+    "2612.16001": {
+      "citedBy": [],
+      "incomingCitationCount": 0,
+      "searchText": "iris a dark matter model from lz data via agentic amplitude search iris is an endothermic benchmark in which a 156 gev dark matter particle scatters into a state about 170 kev heavier interference between a contact term and two scalar exchanges produces a xenon recoil spectrum with peaks near the lz candidate energy and around 38 kev the benchmark predicts roughly 2 5 xenon recoils per tonne year from 30 to 55 kev and is kinematically inaccessible on argon the strength of the low energy fit depends on the assumed xenon 124 background 2612 16001 peiran liu wenrong sun endothermic scattering scalar interference xenon recoil spectrum annual modulation lz likelihood recast endothermic other endothermic dm endothermic dm up scattering"
     }
   }
 }
