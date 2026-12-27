@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
+  "inspireCitations": true,
   "includeDueAuthors": true,
   "authorLimit": 8,
   "overlapDays": 2,
+  "autoListingBackfills": true,
   "reviewLimit": 500,
   "authorSearchOverrides": [
     {

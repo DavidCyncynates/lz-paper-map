@@ -135,6 +135,15 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(batches[0].ids, ("2609.20001", "2609.20002"))
         self.assertEqual(batches[1].ids, ("2609.10001",))
 
+    def test_search_does_not_treat_dois_and_comment_links_as_papers(self) -> None:
+        html = """<h1>Showing 1–1 of 1 results</h1>
+        <li class="arxiv-result"><a href="https://arxiv.org/abs/2612.24755">Paper</a>
+          <a href="https://doi.org/10.1051/epn/2026411">Journal</a>
+          <a href="/abs/2501.99999">Related article</a></li>"""
+        self.assertEqual(parse_search_page(html, url=SEARCH_URL).ids, ("2612.24755",))
+        with self.assertRaises(ParseError):
+            parse_search_page(html + '<li class="arxiv-result"></li>', url=SEARCH_URL)
+
     def test_listing_ignores_arxiv_links_inside_entry_metadata(self) -> None:
         batches = parse_listing_page(
             fixture("harvest_listing_complete.html"), source="hep-ph:new"

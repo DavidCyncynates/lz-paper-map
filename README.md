@@ -15,8 +15,8 @@ The **Cite this map** button copies a BibTeX entry with that DOI, and
 The first archive, v1.0.0, has the version DOI
 [10.5281/zenodo.23688062](https://doi.org/10.5281/zenodo.23688062). Use that DOI
 when referring specifically to the archived code and catalogue snapshot.
-The live website continues to update between releases; daily catalogue updates
-do not create new archival releases automatically.
+The live website continues to update between releases. Weekly catalogue
+updates do not create new archival releases automatically.
 
 For future archival releases, update the version and release date in
 `.zenodo.json` and `CITATION.cff` before tagging a release. Do not put the
@@ -51,15 +51,15 @@ outgoing paper links come from arXiv.
 ## Architecture
 
 The site is a static export hosted by GitHub Pages. A local Codex scheduled task
-reviews arXiv's public web pages after each announcement, validates any proposed
-catalog changes, and opens a pull request. It uses the signed-in Codex account,
-not an OpenAI developer API key or the arXiv API. A human merge publishes the
-update.
+reviews arXiv's public web pages weekly and checks the public INSPIRE REST API
+for new papers citing the LZ record. It uses the signed-in Codex account
+without an OpenAI developer API key or the arXiv API. It merges its own
+catalog pull request after validation, then verifies the live deployment.
 
 The maintenance workflow is incremental. A task-local SQLite ledger remembers
 completed announcement batches, arXiv versions, screening decisions, search and
 author cursors, and complete reference snapshots. Unchanged paper versions are
-not reviewed again, and no-change days advance the private coverage cursor
+not reviewed again, and no-change runs advance the private coverage cursor
 without creating noisy website commits. The ledger is a disposable cache rather
 than an editorial authority: public changes still require fresh source evidence,
 validation, and review.
@@ -118,17 +118,15 @@ Pushes to `main` are validated and published automatically at the live address
 above. The Pages workflow also supports forks published either as project sites
 or root user/organization Pages sites.
 
-The literature review runs as a standalone Codex desktop task every day at
-11:00 in `Europe/Rome`. This leaves a generous buffer after arXiv's nominal
-20:00 US Eastern announcement, including during the brief periods when European
-and US daylight-saving transitions do not align. The computer must be awake and
-the Codex app must be running.
+The literature review runs as a standalone Codex desktop task on Mondays at
+11:00 in `Europe/Rome`. The computer must be awake and the Codex app running.
 
 The task uses a dedicated worktree and a durable local maintenance ledger. A
 rate-limited collector reads public arXiv listing, search, abstract, HTML, and
 PDF pages and emits a compact bundle of only unseen or revised candidates. The
 model reviews that bundle, not the full catalog or raw result pages. Discovery
-uses a newest-first INSPIRE citation-neighbor web check, broad arXiv
+uses a newest-first [INSPIRE API](https://github.com/inspirehep/rest-api-doc)
+search for citations to the LZ result, broad arXiv
 abstract/metadata phrases, exact observation identifiers and titles,
 replacement listings, and a rotating unique-author lane, so relevant papers do
 not need to name LZ in their titles. INSPIRE supplies candidate IDs only;
@@ -143,23 +141,22 @@ exact arXiv version. It never calls the OpenAI developer API or arXiv Atom API,
 and an incomplete required lane cannot advance the private maintenance cursor
 or public scan timestamp.
 
-The task never publishes directly. A substantive change is proposed on a
-`codex/arxiv-daily-*` branch and pull request for human review; a no-change run
-does nothing. If an earlier maintenance pull request is still open, the next run
-pauses instead of competing with it. The first few runs should be reviewed
-closely before considering any more permissive publication policy.
+The task fills gaps in the weekly overlap with exhaustive, dated arXiv
+searches and retries temporary network failures. It opens a pull request
+only when catalog data or the review queue changes. It checks the scope
+and exact commit before merging, then verifies GitHub Pages before advancing
+the private checkpoint. An existing maintenance PR blocks a competing run.
 
-The category system is human-owned. Every daily run must read
+The category system is human-owned. Every weekly run must read
 [`docs/taxonomy.md`](docs/taxonomy.md) before screening candidates and use only
 the fixed categories and decision rules defined there. It may classify a new
 paper within that taxonomy, but it must never create, rename, split, merge, or
 delete a category. Ambiguous assignments are queued for human review rather
 than resolved by changing the map's vocabulary.
 
-The local task needs unattended access to public arXiv pages and to this GitHub
-repository. Before the first run, verify those permissions and an authenticated
-GitHub CLI session, then test one run manually. Without them, research or pull
-request creation will stop safely and require attention.
+The local task needs unattended access to public arXiv pages, the INSPIRE
+literature endpoint and this GitHub repository. It uses the GitHub connection
+to check pending work, merge verified changes and confirm deployment.
 
 ## Editing the atlas
 

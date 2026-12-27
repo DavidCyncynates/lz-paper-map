@@ -195,6 +195,11 @@ def build_parser() -> argparse.ArgumentParser:
     complete.add_argument("--public-changes", type=int, default=0)
     complete.add_argument("--summary-file")
     complete.add_argument("--completed-at")
+    complete.add_argument(
+        "--check-only",
+        action="store_true",
+        help="validate completion without finishing the run or promoting cursors",
+    )
 
     abort = commands.add_parser("abort-run", help="fail a run without promoting cursors")
     abort.add_argument("--run-id", required=True)
@@ -370,6 +375,7 @@ def _run(arguments: argparse.Namespace) -> tuple[Any, str | None]:
                     public_changes=arguments.public_changes,
                     summary=_json_file(arguments.summary_file, {}),
                     completed_at=arguments.completed_at,
+                    check_only=arguments.check_only,
                 ),
                 None,
             )

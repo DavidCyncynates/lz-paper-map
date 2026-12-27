@@ -538,6 +538,47 @@ class LedgerTest(unittest.TestCase):
             self.ledger.get_author_cursor("MARIE  CURIE"), {"lastId": "2610.00002"}
         )
 
+    def test_check_only_cli_leaves_run_and_staged_updates_intact(self) -> None:
+        run_id = self.start()
+        self.ledger.stage_cursor(run_id=run_id, lane="search", key="q", value=10)
+        self.ledger.stage_author_cursor(run_id=run_id, author="Marie Curie", value=20)
+        self.complete_lane(run_id)
+        before = list(self.ledger.connection.iterdump())
+        args = [
+            "--state", str(self.state), "complete-run", "--run-id", run_id,
+            "--coverage-start", "2026-09-29", "--coverage-end", "2026-10-01",
+            "--public-changes", "1",
+        ]
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(cli_main([*args, "--check-only"]), 0)
+        checked = json.loads(output.getvalue())
+        self.assertEqual(checked["status"], "checked_only")
+        self.assertEqual(checked["promotedCursors"], 0)
+        self.assertEqual(checked["promotedAuthors"], 0)
+        self.assertEqual(list(self.ledger.connection.iterdump()), before)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli_main(args), 0)
+        self.assertEqual(self.ledger.get_cursor("search", "q"), 10)
+        self.assertEqual(self.ledger.get_author_cursor("Marie Curie"), 20)
+        self.assertEqual(self.ledger.get_metadata("last_completed_coverage")["runId"], run_id)
+
+    def test_check_only_enforces_completion_guards_without_mutation(self) -> None:
+        run_id = self.start(lanes=("references",))
+        self.ledger.stage_cursor(run_id=run_id, lane="search", key="q", value=10)
+        self.complete_lane(run_id, lane="references")
+        before = list(self.ledger.connection.iterdump())
+        with self.assertRaisesRegex(IncompleteRunError, "mapped catalog lacks"):
+            self.ledger.complete_run(
+                run_id=run_id,
+                coverage_start="2026-09-29",
+                coverage_end="2026-10-01",
+                public_changes=1,
+                check_only=True,
+            )
+        self.assertEqual(list(self.ledger.connection.iterdump()), before)
+
     def test_failed_run_does_not_promote_cursor(self) -> None:
         run_id = self.start()
         self.ledger.stage_cursor(run_id=run_id, lane="search", key="q", value=10)
