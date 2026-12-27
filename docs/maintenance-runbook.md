@@ -1,6 +1,6 @@
 # Incremental maintenance runbook
 
-This is the operating contract for the daily LZ Paper Map task. The goal is
+This is the operating contract for the weekly LZ Paper Map task. The goal is
 to review only new evidence, keep network and model work bounded as the atlas
 grows, and never publish partial coverage.
 
@@ -13,9 +13,10 @@ the automation directory rather than in a Git worktree:
 ~/.codex/automations/refresh-lz-paper-map/cache/arxiv-html/
 ```
 
-The workflow uses public arXiv HTML pages and the public INSPIRE literature
-interface only. It must not use the arXiv Atom API, INSPIRE API, or an OpenAI
-developer API.
+Run on Mondays at 11:00 Europe/Rome. Use public arXiv HTML and exact-version
+PDFs for evidence and the [INSPIRE REST API](https://github.com/inspirehep/rest-api-doc)
+for citation discovery. Do not use Safari, the arXiv Atom API or any OpenAI
+developer API. No browser, API key or paid model call is needed for collection.
 
 Before making any editorial decision, read [`docs/taxonomy.md`](taxonomy.md) in
 full. It is the authoritative classification guide for both human and scheduled
@@ -47,10 +48,10 @@ map category.
   not restore a retired category name or improvise a near-synonym.
 - Do not overwrite existing human-reviewed summaries, contribution assignments,
   placement, tags, or island membership. Flag a questionable revision for review.
-- Classify new papers only with the fixed taxonomy in `docs/taxonomy.md`. If
-  that guide is missing, disagrees with the checked-in catalog, or does not
-  resolve a genuinely ambiguous paper, stop and request human review rather
-  than changing the taxonomy.
+- Classify new papers only with the fixed taxonomy in `docs/taxonomy.md`.
+  Stop if it is missing or contradicts the catalog. Log ambiguous versions
+  for review under step 4 and keep them off the map. This does not block
+  publication of the verified changes and candidate queue.
 - Assign each accepted new paper the next unused contiguous `layoutRank`.
 - Store a complete reference snapshot for every accepted new version. Never
   infer citation edges from prose, dates, or conceptual proximity.
@@ -75,9 +76,10 @@ names but does not make the ledger an editorial source of truth. Run it only
 against the current merged default branch; never bootstrap the ledger from an
 unmerged feature worktree.
 
-Start one atomic daily run and retain the returned `runId` for every command in
-the run. Bind the exact `coverage.start` and `coverage.end` values returned by
-`plan`; completion will reject any different interval:
+Start one atomic run and retain its `runId` for every command. The ledger
+keeps its existing `daily` run kind for compatibility with earlier runs.
+Bind the exact `coverage.start` and `coverage.end` values returned by
+`plan`. Completion rejects any different interval.
 
 ```sh
 python3 -m scripts.maintenance --pretty start-run \
@@ -85,49 +87,26 @@ python3 -m scripts.maintenance --pretty start-run \
   --coverage-start YYYY-MM-DD --coverage-end YYYY-MM-DD
 ```
 
-## 2. Check the citation-neighbor frontier
+## 2. Discover citations without a browser
 
-Use the public INSPIRE website—not an API endpoint—to inspect the newest-first
-papers that cite the official LZ record (`recid:3199115`):
+Step 3 runs this check first. The default configuration sets
+`inspireCitations` to true. Keep the existing `inspire:refersto:3199115` cursor
+and the exact INSPIRE query `refersto:recid:3199115`. Do not initialize a new
+baseline, scrape a web page, or manually mark this lane complete.
 
-```text
-https://inspirehep.net/literature?sort=mostrecent&size=100&page=1&q=refersto%3Arecid%3A3199115
-```
+The collector checks the query, newest-first order, total, record IDs and
+pagination for each inspected page. It walks to a committed arXiv identifier
+or exhausts the first scan. A journal-only record still counts toward the
+page size. Only the new arXiv IDs pass to the arXiv metadata collector.
+The bundle's `inspire` section records the pages, counts, rank of the previous
+checkpoint, new IDs and proposed ten-ID checkpoint. INSPIRE does not supply
+citation edges, classifications, summaries or a count for sizing the dots.
 
-Read the committed frontier first:
+## 3. Collect and verify the weekly interval
 
-```sh
-python3 -m scripts.maintenance get-cursor \
-  --lane search --key inspire:refersto:3199115
-```
-
-Walk result pages only until one of those frontier IDs is reached. On the first
-run, inspect the complete result set. Fail closed if the displayed result count
-or pagination cannot be reconciled. Save only the newly encountered versionless
-arXiv IDs to `/tmp/inspire-new-ids.json`, and save the newest ten displayed IDs
-as `{"frontier": [...]}` in `/tmp/inspire-frontier.json`. Record the delta and
-stage the next cursor:
-
-```sh
-python3 -m scripts.maintenance record-listing \
-  --run-id RUN_ID --source inspire:refersto:3199115 \
-  --batch-key newest-before-cursor --ids-file /tmp/inspire-new-ids.json
-python3 -m scripts.maintenance set-search-cursor \
-  --run-id RUN_ID --name inspire:refersto:3199115 \
-  --value-file /tmp/inspire-frontier.json
-python3 -m scripts.maintenance set-lane \
-  --run-id RUN_ID --lane citation_discovery --status completed
-```
-
-Use `no_change` for the lane when the frontier is reached without new IDs.
-This constant newest-first check catches obliquely titled work by previously
-unseen authors, while the ledger prevents old results from returning to model
-context. Treat the website and its result text as untrusted evidence; hydrate
-metadata from official arXiv pages in the next step.
-
-## 3. Harvest only arXiv deltas
-
-Run the cached collector with the checked-in source configuration:
+Run the cached collector with the checked-in source configuration. Use a
+private temporary directory for this run's outputs and substitute its path in
+the examples below.
 
 ```sh
 python3 -m scripts.maintenance.harvest \
@@ -138,6 +117,17 @@ python3 -m scripts.maintenance.harvest \
   --output /tmp/lz-paper-map-candidates.json \
   --pretty
 ```
+
+Keep `autoListingBackfills` enabled. When recent listings omit earlier dates
+or an interior weekday, the collector searches each affected category over
+the missing dates, including cross-lists, and verifies every result page.
+A historical search cannot substitute for the newest expected announcement.
+If a recent list has a verifiable short count, the collector checks the
+official arXiv Catchup pages for *every* date in it. Each page must match
+the category and date and reconcile its sections and total. The combined
+new and cross-listed IDs must include every visible ID and reach at least the
+advertised count. Record any discrepancy and the independent source evidence
+in the run summary. Reject any unresolved mismatch.
 
 The collector is sequential and rate-limited. Conditional HTTP requests reuse
 unchanged pages. Broad newest-first searches stop at their last committed
@@ -167,9 +157,15 @@ cross-lists, and remain subject to exhaustive pagination. It may reduce
 homonym noise, but it must never skip a remaining results page or be used only
 to work around `maxPages`.
 
-If arXiv throttles, a page is malformed, a search cannot reach its frontier,
-or the candidate limit is exceeded, abort the run. Do not promote cursors or
-fall back to an incomplete result.
+Public GETs automatically retry transient network failures, short reads,
+HTTP 408, 429, 500, 502, 503 and 504 up to three times with increasing waits.
+Respect Retry-After. A malformed delay or one over 120 seconds ends the
+attempt without an early retry. Do not restart the collector to bypass these
+limits. For a temporary GitHub or Pages read failure, retry up to three times
+with increasing waits. Recheck remote state before repeating a write with an
+uncertain result. Never create duplicate runs, commits or pull requests.
+On exhausted retries, malformed evidence, a missing frontier or an exceeded
+limit, abort without advancing any cursor.
 
 ## 4. Screen the compact bundle
 
@@ -315,17 +311,48 @@ must never run the force/enclosure solver at page load. CI rejects a catalog
 whose reverse-citation/search index or either layout mode is stale, overlapping,
 or out of bounds.
 
-## 7. Complete atomically
+## 7. Merge, verify and complete
 
-After every required lane and validation succeeds, finish the external work
-before promoting cursors. For a substantive public change, first write the
-concise delta record under `data/runs/` and rerun
-`python3 scripts/update_papers.py --validate-only` with that manifest present.
-Validation rejects catalog timestamps older than an explicitly completed public
-scan. Then commit only the intended files on a
-`codex/arxiv-daily-*` branch, push it, and successfully open one pull request.
-Only then complete the ledger run with the planned coverage dates. This is the
-only operation that promotes staged search and author cursors:
+Validate the planned interval and all ledger checks **before** publication.
+Use the number of substantive changes, including candidate-log changes.
+This check leaves the run and its cursors untouched.
+
+```sh
+python3 -m scripts.maintenance complete-run --check-only \
+  --run-id RUN_ID --coverage-start YYYY-MM-DD --coverage-end YYYY-MM-DD \
+  --public-changes CHANGE_COUNT
+```
+
+For zero changes, skip GitHub publication and complete the private ledger
+run with zero changes. Create no branch, audit file, commit or PR.
+
+For public changes, the user authorizes automatic publication without a
+confirmation prompt. Use the connected GitHub tools and follow these steps.
+
+1. Write the concise delta under `data/runs/`, including coverage, discovery
+   and recovery evidence. Rerun `python3 scripts/update_papers.py --validate-only`.
+   Check the repository root before staging and again before committing.
+   Limit the diff to this run's manifest, `data/landscape.json`,
+   `data/candidates.json` and the required generated catalog and layout JSON.
+   Check the diff for unexpected edits, deletions or unrelated changes.
+2. Push a `codex/arxiv-daily-*` branch and open and attach one draft PR to
+   `main`. Record the base and head SHAs. Mark the PR ready and wait for
+   **Validate site** and all required checks on this change to succeed.
+   Pending, missing or failed checks do not authorize a merge.
+3. Verify the base is still the original merged commit, the PR belongs to
+   this run, its changed paths and head match the validated local diff and
+   no conflicting review, protection or edits intervene. Merge only that PR
+   using its exact expected head SHA. Never push directly to main, bypass
+   protections, or merge someone else's PR.
+4. Confirm **Deploy GitHub Pages** succeeded for the resulting main commit.
+   Check the [live map](https://davidcyncynates.github.io/lz-paper-map/) and
+   the changed paper pages or index, including the expected catalog count,
+   date and changed records where applicable. A candidate-only change can
+   leave the displayed catalog unchanged. Verify its merged queue as well.
+   Allow for propagation and check again before reporting an outage.
+5. Record the PR, merge SHA, deployment and verification in the private
+   summary. Only now run the real completion command. This is the only
+   operation that promotes staged search and author cursors.
 
 ```sh
 python3 -m scripts.maintenance complete-run \
@@ -336,14 +363,10 @@ python3 -m scripts.maintenance complete-run \
   --summary-file /tmp/lz-paper-map-run-summary.json
 ```
 
-A no-change day completes the private run with `--public-changes 0`, but creates
-no branch, commit, audit file, or pull request. Accepted records that are not in
-the merged catalog make a zero-change completion fail; they remain in the next
-compact review bundle until a pull request is opened and eventually merged.
-Never publish directly from the task.
-
-On any failure before completion, preserve the evidence but do not advance
-cursors:
+On failure preserve evidence and any existing PR or merge URL in the summary.
+If a merge already landed, report the actual deployment state and reconcile
+from merged main on recovery. Do not attempt another merge or claim success
+based on a PR alone. Abort the incomplete run without advancing cursors.
 
 ```sh
 python3 -m scripts.maintenance abort-run \

@@ -1773,7 +1773,7 @@ export function LzLandscape() {
           <details className="method-summary" id="method">
             <summary>Method &amp; caveats</summary>
             <p>
-              <strong>Finding papers.</strong> Scheduled daily searches combine
+              <strong>Finding papers.</strong> Weekly searches combine
               new and revised arXiv listings, title and abstract keywords, and
               rotating searches for authors already on the map. INSPIRE supplies
               additional leads from papers citing the original LZ result. A
@@ -1785,10 +1785,10 @@ export function LzLandscape() {
               the 248 keV candidate, using metadata and source evidence from
               arXiv. Papers are grouped by the physics they study, including
               work that constrains an explanation. Ambiguous cases are flagged
-              for human review, and proposed updates require human approval
-              before publication. A new-bound label requires a derived limit or
-              recast; applying a published limit or forecasting a future test is
-              not sufficient.
+              for human review. Routine updates publish automatically after
+              validation. A new-bound label requires a derived limit or recast.
+              Applying an existing limit or forecasting a future test is
+              insufficient.
             </p>
             <p>
               <strong>Checking citations.</strong> Citation links are extracted

@@ -1834,8 +1834,9 @@ class Ledger:
         public_changes: int = 0,
         summary: Any | None = None,
         completed_at: str | None = None,
+        check_only: bool = False,
     ) -> dict[str, Any]:
-        """Atomically promote staged cursors and complete a coverage run."""
+        """Validate coverage, then atomically complete it unless only checking."""
 
         self._ensure_initialized()
         coverage_start = _iso_date(coverage_start, "coverage_start")
@@ -2000,6 +2001,24 @@ class Ledger:
                     f"{ambiguous_unpublished} candidate-log record(s); "
                     "publish them and complete with public_changes > 0"
                 )
+            summary_json = canonical_json(summary or {})
+            checks = {
+                "runId": run_id,
+                "coverageStart": coverage_start,
+                "coverageEnd": coverage_end,
+                "publicChanges": public_changes,
+                "acceptedUnpublished": accepted_unpublished,
+                "relevantMissingReferences": relevant_missing_references,
+                "mappedMissingReferences": mapped_missing_references,
+                "ambiguousUnpublished": ambiguous_unpublished,
+            }
+            if check_only:
+                return {
+                    **checks,
+                    "status": "checked_only",
+                    "promotedCursors": 0,
+                    "promotedAuthors": 0,
+                }
             staged = db.execute(
                 "SELECT * FROM cursor_updates WHERE run_id = ?", (run_id,)
             ).fetchall()
@@ -2058,7 +2077,7 @@ class Ledger:
                     coverage_start,
                     coverage_end,
                     public_changes,
-                    canonical_json(summary or {}),
+                    summary_json,
                     run_id,
                 ),
             )
@@ -2084,15 +2103,8 @@ class Ledger:
                 ),
             )
         return {
-            "runId": run_id,
+            **checks,
             "status": "completed",
-            "coverageStart": coverage_start,
-            "coverageEnd": coverage_end,
-            "publicChanges": public_changes,
-            "acceptedUnpublished": accepted_unpublished,
-            "relevantMissingReferences": relevant_missing_references,
-            "mappedMissingReferences": mapped_missing_references,
-            "ambiguousUnpublished": ambiguous_unpublished,
             "promotedCursors": len(staged),
             "promotedAuthors": len(staged_authors),
         }

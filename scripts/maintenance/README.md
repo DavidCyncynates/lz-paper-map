@@ -2,7 +2,7 @@
 
 This directory contains the durable state layer for the LZ paper-map updater.
 The public `data/landscape.json` file remains the website's source of truth;
-the SQLite ledger is a rebuildable private cache that prevents every daily run
+the SQLite ledger is a rebuildable private cache that prevents every weekly run
 from repeating the full literature scan.
 
 This package manages evidence and run state; it is not an editorial authority.
@@ -78,8 +78,18 @@ rotating author-search frontiers, then compares their exact observed versions.
 Successful harvests mark the listing, search, and author lanes that provide this
 revision coverage.
 
-When a delayed run exceeds the retention window of an arXiv `recent` page, add
-a temporary `listingBackfills` entry to the run's harvest configuration. Each
+The scheduled configuration enables `inspireCitations`. The harvester queries
+the public INSPIRE API for citations of record 3199115 and validates the
+pagination against the saved search position. Only arXiv IDs enter screening.
+The same bounded network retry policy applies to INSPIRE and arXiv.
+
+If a recent listing reports fewer visible rows than expected, the collector
+can reconstruct all its dated batches from complete arXiv Catchup pages.
+It must reconcile all visible IDs and cover at least the advertised total
+with independent new and cross-listed entries.
+
+With `autoListingBackfills` enabled, the collector fills missing historical
+dates by category. Explicit `listingBackfills` are still supported. Each
 entry must use the public advanced-search HTML page, query exactly one category
 through the `cross_list_category` field, include cross-lists, select an exact
 `submitted_date` range, sort newest-first, and declare the same coverage dates.
@@ -119,24 +129,11 @@ scope is reviewable rather than an unexplained way to evade a page cap. False
 positive homonyms inside that scope remain candidates for ordinary screening;
 the collector still requires complete pagination and never truncates them.
 
-Example no-change completion:
-
-```sh
-STATE="$HOME/.codex/automations/refresh-lz-paper-map/state/maintenance.sqlite3"
-RUN_ID="$(python3 -m scripts.maintenance --state "$STATE" start-run | \
-  python3 -c 'import json,sys; print(json.load(sys.stdin)["runId"])')"
-
-for lane in listings searches citation_discovery authors references; do
-  python3 -m scripts.maintenance --state "$STATE" set-lane \
-    --run-id "$RUN_ID" --lane "$lane" --status no_change
-done
-
-python3 -m scripts.maintenance --state "$STATE" complete-run \
-  --run-id "$RUN_ID" \
-  --coverage-start 2026-09-29 \
-  --coverage-end 2026-10-01 \
-  --public-changes 0
-```
+Run `complete-run --check-only` with the bound dates and public change
+count to verify readiness without writing any cursor. The [weekly
+runbook](../../docs/maintenance-runbook.md) covers the checks, automatic
+merge, deployment verification, and final completion. Never mark a lane
+complete just to unblock a run.
 
 If a required lane is missing, deferred, or failed, completion stops without
 promoting any cursors. Completion also stops while a discovered ID lacks

@@ -17,7 +17,7 @@ ordinary version-controlled data changes.
 
 ```text
 public arXiv listings, abstract pages, HTML, and PDFs
-plus newest-first INSPIRE citation results (candidate IDs only)
+plus newest-first INSPIRE REST API results (candidate IDs only)
       │
       ▼
 rate-limited collector + durable task-local SQLite ledger
@@ -32,7 +32,7 @@ local scheduled Codex review in an isolated worktree
 reference verification + generated indexes and layouts
       │
       ▼
-review pull request ── human merge ── GitHub Pages deployment
+validated pull request ── automatic merge ── verified GitHub Pages deployment
 ```
 
 There is no production database or server. The private SQLite ledger is a
@@ -46,8 +46,8 @@ the generated asset folder so GitHub Pages can mount the artifact at that path.
 ## Trust boundaries
 
 - arXiv is authoritative for identifiers, titles, authors, dates, and links.
-- INSPIRE's public literature interface is used only to discover IDs citing the
-  official LZ record; every candidate is verified against arXiv.
+- INSPIRE's public literature API supplies only IDs citing the official LZ
+  record. Every candidate is verified against arXiv.
 - The scheduled task may propose only relevance, role, existing island
   membership, tags, a neutral summary, and a short inclusion rationale.
 - Citation edges are checked separately against arXiv paper reference lists.
@@ -173,19 +173,17 @@ mapped papers. Keeping citation lineage out of the spatial canvas avoids
 confusing citation structure with conceptual distance and keeps dense papers
 from producing a starburst of lines.
 
-## Daily lifecycle
+## Weekly lifecycle
 
-At 11:00 Europe/Rome every day, the scheduled task:
+The scheduled task runs every Monday at 11:00 Europe/Rome.
 
 1. starts an atomic ledger run and plans coverage from the private completed
    cursor, not from the website's public update date;
-2. fetches recent public HTML pages politely, records immutable announcement
-   batches, and reuses unchanged batches in the overlap window;
-3. advances the newest-first INSPIRE citation-neighbor frontier and the arXiv
-   broad-phrase, exact observation identifier/title, and unique-author search
-   frontiers only after complete coverage, while bounded overlapping category
-   listings independently catch mapped-paper replacements; known IDs resurfacing
-   in either path are hydrated to detect exact-version revisions;
+2. checks INSPIRE for citing papers, collects arXiv listing batches, and
+   fills historical gaps with exhaustive category searches. Incomplete recent
+   listings require independent evidence from each dated announcement.
+3. stages the INSPIRE and arXiv search positions. It also rechecks known
+   identifiers for revisions and retries transient network errors.
 4. fetches metadata for previously unseen IDs and arXiv versions, then emits a
    compact candidate bundle rather than placing raw pages or the full catalog in
    model context;
@@ -195,10 +193,10 @@ At 11:00 Europe/Rome every day, the scheduled task:
    and derives mapped outgoing and reverse citation edges locally;
 7. regenerates catalog and dual-layout artifacts and validates taxonomy, stable
    ranks, coordinates, citations, artifact digests, and geometry;
-8. atomically completes all required lanes—even on a no-change day—or promotes
-   no cursors if any lane was deferred, throttled, malformed, or incomplete;
-9. writes a concise delta audit and opens a pull request only when public facts
-   or the human-review queue changed.
+8. opens a scoped pull request only for changes to the catalog or review
+   queue, merges the exact checked commit, and verifies GitHub Pages.
+9. completes the private run atomically only after every required check and
+   any publication succeed. A no-change run needs no pull request.
 
 Existing human-reviewed summaries, island memberships, coordinates, and layout
 ranks remain fixed. New records are appended with the next rank. When a revision

@@ -1,10 +1,8 @@
-"""Deterministic, incremental arXiv HTML harvesting for map maintenance.
+"""Incremental arXiv HTML harvesting with optional INSPIRE discovery.
 
-This module deliberately uses the public arXiv web pages rather than the
-Atom/API endpoints.  It performs only sequential requests, maintains an
-HTTP validator cache, and emits parsed JSON rather than raw HTML.  The parser
-is intentionally strict: a changed or partial page stops the coverage run
-instead of silently advancing its cursor.
+INSPIRE supplies leads only. The arXiv collector uses the public web pages,
+sequential requests and an HTTP validator cache. Incomplete coverage stops
+the run before any cursors advance.
 
 The module can be used directly by the maintenance orchestrator::
 
@@ -24,6 +22,7 @@ import datetime as dt
 import email.utils
 import hashlib
 import html.parser
+import http.client
 import json
 import os
 import re
@@ -35,6 +34,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
+from .retry import MAX_RETRIES, read_bounded, retry_get
+from . import inspire
 from .ledger import (
     Ledger,
     canonical_json,
@@ -50,7 +51,7 @@ DEFAULT_USER_AGENT = (
     "(+https://davidcyncynates.github.io/lz-paper-map/)"
 )
 _ALLOWED_HOSTS = frozenset(("arxiv.org", "www.arxiv.org"))
-_ALLOWED_PATH_PREFIXES = ("/abs/", "/html/", "/list/", "/search/")
+_ALLOWED_PATH_PREFIXES = ("/abs/", "/html/", "/list/", "/search/", "/catchup/")
 _VOID_ELEMENTS = frozenset(
     (
         "area",
@@ -69,14 +70,13 @@ _VOID_ELEMENTS = frozenset(
         "wbr",
     )
 )
-_RETRYABLE_STATUS = frozenset((429, 500, 502, 503, 504))
 _SPACE = re.compile(r"\s+")
 _ARXIV_IN_PATH = re.compile(
     r"(?i)(?:^|/)(?:abs/)?((?:\d{4}\.\d{4,5}|[a-z][a-z0-9.\-]+/\d{7})(?:v\d+)?)$"
 )
 _SECTION_PATTERNS = (
     ("new", re.compile(r"^new submissions?\b", re.I)),
-    ("cross", re.compile(r"^cross[- ]?lists?\b", re.I)),
+    ("cross", re.compile(r"^cross(?:[- ]?lists?| submissions?)\b", re.I)),
     ("replacement", re.compile(r"^replacements?\b", re.I)),
 )
 _INCOMPLETE_SECTION = re.compile(
@@ -209,6 +209,9 @@ class _ListingParser(_TextHTMLParser):
     def __init__(self, source: str) -> None:
         super().__init__()
         self.source = source
+        self.title: str | None = None
+        self.counts: dict[str, tuple[int, int]] = {}
+        self.row_count = 0
         self._heading_tag: str | None = None
         self._heading_text: list[str] = []
         self.current_date: str | None = None
@@ -225,7 +228,7 @@ class _ListingParser(_TextHTMLParser):
         if tag not in _VOID_ELEMENTS:
             self._depth += 1
         attributes = {key.lower(): value or "" for key, value in attrs}
-        if tag in ("h2", "h3", "h4"):
+        if tag in ("h1", "h2", "h3", "h4"):
             self._heading_tag = tag
             self._heading_text = []
         element_id = attributes.get("id", "")
@@ -235,8 +238,12 @@ class _ListingParser(_TextHTMLParser):
             self._articles_depth = self._depth
         if tag == "dt" and self._articles_depth is not None:
             self._entry_depth = self._depth
+            self.row_count += 1
         if tag == "a" and self._entry_depth is not None:
-            identifier = _arxiv_id_from_href(attributes.get("href", ""))
+            href = attributes.get("href", "")
+            if not urllib.parse.urlsplit(href).path.startswith("/abs/"):
+                return
+            identifier = _arxiv_id_from_href(href)
             if identifier and self.current_date:
                 section = self.current_section or "recent"
                 self.entries.append((self.current_date, section, identifier))
@@ -266,6 +273,9 @@ class _ListingParser(_TextHTMLParser):
             self._heading_text.append(data)
 
     def _consume_heading(self, heading: str) -> None:
+        if self._heading_tag == "h1":
+            self.title = heading
+            return
         for pattern in _DATE_PATTERNS:
             match = pattern.search(heading)
             if match:
@@ -278,28 +288,45 @@ class _ListingParser(_TextHTMLParser):
                 # Recent pages use one date per heading and have no subsection.
                 if not heading.lower().startswith("showing new listings"):
                     self.current_section = "recent"
+                    self._count_claim(parsed, heading)
                 return
         for section, pattern in _SECTION_PATTERNS:
             if pattern.search(heading):
                 self.current_section = section
-                claim = _INCOMPLETE_SECTION.search(heading)
-                if claim:
-                    self.section_claims.append(
-                        (int(claim.group(1)), int(claim.group(2)), heading)
-                    )
+                self._count_claim(section, heading)
                 return
 
+    def _count_claim(self, key: str, heading: str) -> None:
+        claim = _INCOMPLETE_SECTION.search(heading)
+        if claim:
+            if key in self.counts:
+                raise ParseError(f"repeated listing section: {key}")
+            self.counts[key] = (int(claim.group(1)), int(claim.group(2)))
+            self.section_claims.append((*self.counts[key], heading))
 
-def parse_listing_page(html: str, *, source: str) -> list[ListingBatch]:
-    """Parse a complete ``/list/...`` page into immutable date/section batches."""
 
+def _read_listing(html: str, source: str, day: str | None = None) -> _ListingParser:
     parser = _ListingParser(source)
+    if day is not None:
+        parser.current_date = day
+        parser.dates_seen.append(day)
     try:
         parser.feed(html)
         parser.close()
     except html_parser_errors() as error:
         raise ParseError(f"invalid listing HTML: {error}") from error
 
+    return parser
+
+
+def parse_listing_page(html: str, *, source: str) -> list[ListingBatch]:
+    """Parse a complete ``/list/...`` page into immutable date/section batches."""
+
+    return _listing_batches(_read_listing(html, source))
+
+
+def _listing_batches(parser: _ListingParser) -> list[ListingBatch]:
+    source = parser.source
     text = _clean_text(" ".join(parser.all_text))
     total_match = _TOTAL_ENTRIES.search(text)
     if not parser.entries and total_match and int(total_match.group(1)) == 0:
@@ -502,6 +529,7 @@ class _SearchParser(_TextHTMLParser):
         self._result_depth = 0
         self._depth = 0
         self.saw_results = False
+        self.rows = 0
         self.ids: list[str] = []
         self.next_url: str | None = None
         self.total_results: int | None = None
@@ -513,12 +541,20 @@ class _SearchParser(_TextHTMLParser):
         classes = set(attributes.get("class", "").split())
         if tag == "li" and "arxiv-result" in classes:
             self.saw_results = True
+            self.rows += 1
             self._result_depth = self._depth
         if tag == "a":
-            if self._result_depth:
-                identifier = _arxiv_id_from_href(attributes.get("href", ""))
-                if identifier and identifier not in self.ids:
-                    self.ids.append(identifier)
+            # One abstract link identifies each row. DOI suffixes can look
+            # like legacy arXiv IDs, and comments can link to other papers.
+            if self._result_depth and len(self.ids) == self.rows - 1:
+                href = attributes.get("href", "")
+                link = urllib.parse.urlsplit(href)
+                if link.path.startswith("/abs/") and (
+                    not link.netloc or link.hostname in _ALLOWED_HOSTS
+                ):
+                    identifier = _arxiv_id_from_href(href)
+                    if identifier and identifier not in self.ids:
+                        self.ids.append(identifier)
             if "pagination-next" in classes and attributes.get("href"):
                 self.next_url = urllib.parse.urljoin(self.base_url, attributes["href"])
 
@@ -559,7 +595,11 @@ def parse_search_page(html: str, *, url: str) -> SearchPage:
         raise ParseError(f"invalid search HTML: {error}") from error
     text = _clean_text(" ".join(parser.all_text))
     if not parser.saw_results:
-        if re.search(r"(?:0|no)\s+results?", text, flags=re.I):
+        if (
+            parser.next_url is None
+            and parser.total_results in (None, 0)
+            and re.search(r"\b(?:0|no)\s+results?\b", text, flags=re.I)
+        ):
             return SearchPage((), None, 0)
         # arXiv redirects an exact-ID search straight to that paper's abstract
         # page.  Accept only a query that itself normalizes to the same exact
@@ -579,6 +619,8 @@ def parse_search_page(html: str, *, url: str) -> SearchPage:
         raise ParseError("search page has no .arxiv-result entries")
     if not parser.ids:
         raise ParseError("search result containers contain no arXiv IDs")
+    if len(parser.ids) != parser.rows:
+        raise ParseError("search result rows must each identify a distinct arXiv paper")
     if parser.total_results is not None and parser.total_results < len(parser.ids):
         raise ParseError("search page parsed more rows than its stated total")
     return SearchPage(tuple(parser.ids), parser.next_url, parser.total_results)
@@ -632,6 +674,7 @@ class FetchResult:
     cache_status: str
     etag: str | None = None
     last_modified: str | None = None
+    final_url: str | None = None
 
     def text(self) -> str:
         try:
@@ -657,8 +700,10 @@ class CachedHttpClient:
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
-        if delay_seconds < 0 or retries < 0 or cache_max_age_seconds < 0:
-            raise ValueError("delay, retries, and cache max-age cannot be negative")
+        if delay_seconds < 0 or cache_max_age_seconds < 0:
+            raise ValueError("delay and cache max-age cannot be negative")
+        if type(retries) is not int or not 0 <= retries <= MAX_RETRIES:
+            raise ValueError(f"retries must be between 0 and {MAX_RETRIES}")
         if not user_agent.strip():
             raise ValueError("a descriptive User-Agent is required")
         self.cache_dir = Path(cache_dir).expanduser().resolve()
@@ -728,6 +773,7 @@ class CachedHttpClient:
             cache_status=status,
             etag=metadata.get("etag"),
             last_modified=metadata.get("lastModified"),
+            final_url=metadata.get("finalUrl"),
         )
         self._memory[url] = result
         return result
@@ -761,58 +807,59 @@ class CachedHttpClient:
             if metadata.get("lastModified"):
                 headers["If-Modified-Since"] = str(metadata["lastModified"])
 
-        for attempt in range(self.retries + 1):
+        def fetch_once() -> tuple[bytes, Mapping[str, str], str]:
             self._wait_for_slot()
             request = urllib.request.Request(url, headers=headers, method="GET")
             self.metrics.network_requests += 1
             try:
-                response = self._opener(request, timeout=self.timeout_seconds)
-                with response:
+                with self._opener(request, timeout=self.timeout_seconds) as response:
                     final_url = _validate_public_html_url(response.geturl())
                     content_type = response.headers.get("Content-Type", "")
                     if "text/html" not in content_type.lower():
                         raise HarvestError(
                             f"expected text/html from {url}, received {content_type!r}"
                         )
-                    body = response.read(self.max_response_bytes + 1)
-                    if len(body) > self.max_response_bytes:
-                        raise HarvestError(f"response exceeds size limit for {url}")
+                    try:
+                        body = read_bounded(response, self.max_response_bytes)
+                    except ValueError as error:
+                        raise HarvestError(f"{error} for {url}") from error
                     if not body.strip():
                         raise HarvestError(f"empty HTML response from {url}")
-                    metadata = self._write_cache(url, body, response.headers, final_url)
-                    self.metrics.bytes_downloaded += len(body)
-                    return self._result(url, body, metadata, "network")
-            except urllib.error.HTTPError as error:
-                if error.code == 304:
-                    if cached is None:
-                        raise HarvestError(f"received 304 without a cache entry for {url}") from error
-                    body, metadata = cached
-                    self.metrics.not_modified_hits += 1
-                    # Refresh only the validation time; the immutable body remains unchanged.
-                    refreshed = dict(metadata)
-                    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-                    refreshed["fetchedAt"] = now.isoformat().replace("+00:00", "Z")
-                    refreshed["fetchedEpoch"] = now.timestamp()
-                    _body_path, meta_path = self._paths(url)
-                    _atomic_write(
-                        meta_path,
-                        (canonical_json(refreshed) + "\n").encode("utf-8"),
-                    )
-                    return self._result(url, body, refreshed, "not_modified")
-                if error.code not in _RETRYABLE_STATUS or attempt >= self.retries:
-                    raise HarvestError(f"HTTP {error.code} while fetching {url}") from error
-                retry_after = error.headers.get("Retry-After") if error.headers else None
-                backoff = min(60.0, float(retry_after)) if retry_after and retry_after.isdigit() else min(60.0, 2.0**attempt)
-                self.metrics.retries += 1
-                self._sleep(backoff)
-            except (urllib.error.URLError, TimeoutError, OSError) as error:
-                if attempt >= self.retries:
-                    raise HarvestError(f"network failure while fetching {url}: {error}") from error
-                self.metrics.retries += 1
-                self._sleep(min(60.0, 2.0**attempt))
+                    return body, response.headers, final_url
             finally:
                 self._next_request_at = self._clock() + self.delay_seconds
-        raise AssertionError("unreachable retry loop")
+
+        def count_retry() -> None:
+            self.metrics.retries += 1
+
+        try:
+            body, response_headers, final_url = retry_get(
+                fetch_once, retries=self.retries, sleep=self._sleep, on_retry=count_retry
+            )
+        except urllib.error.HTTPError as error:
+            if error.code != 304:
+                raise HarvestError(f"HTTP {error.code} while fetching {url}") from error
+            if cached is None:
+                raise HarvestError(f"received 304 without a cache entry for {url}") from error
+            body, metadata = cached
+            self.metrics.not_modified_hits += 1
+            # Refresh only the validation time; the immutable body remains unchanged.
+            refreshed = dict(metadata)
+            now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+            refreshed["fetchedAt"] = now.isoformat().replace("+00:00", "Z")
+            refreshed["fetchedEpoch"] = now.timestamp()
+            _body_path, meta_path = self._paths(url)
+            _atomic_write(
+                meta_path,
+                (canonical_json(refreshed) + "\n").encode("utf-8"),
+            )
+            return self._result(url, body, refreshed, "not_modified")
+        except (OSError, http.client.IncompleteRead) as error:
+            raise HarvestError(f"network failure while fetching {url}: {error}") from error
+
+        metadata = self._write_cache(url, body, response_headers, final_url)
+        self.metrics.bytes_downloaded += len(body)
+        return self._result(url, body, metadata, "network")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -869,11 +916,19 @@ class HarvestConfig:
     coverage_through: str | None = None
     expected_latest_date: str | None = None
     author_search_overrides: tuple[AuthorSearchOverride, ...] = ()
+    auto_listing_backfills: bool = False
+    inspire_citations: bool = False
 
     @classmethod
     def from_json(cls, value: Mapping[str, Any]) -> "HarvestConfig":
         if value.get("schemaVersion", 1) != 1:
             raise ValueError("unsupported harvest-config schemaVersion")
+        use_inspire = value.get("inspireCitations", False)
+        if not isinstance(use_inspire, bool):
+            raise ValueError("inspireCitations must be a boolean")
+        auto_backfills = value.get("autoListingBackfills", False)
+        if not isinstance(auto_backfills, bool):
+            raise ValueError("autoListingBackfills must be a boolean")
         listings = tuple(
             ListingSource(str(item["name"]), _validate_public_html_url(str(item["url"])))
             for item in value.get("listings", [])
@@ -989,6 +1044,8 @@ class HarvestConfig:
             listing_backfills=tuple(
                 sorted(listing_backfills, key=lambda item: item.name)
             ),
+            auto_listing_backfills=auto_backfills,
+            inspire_citations=use_inspire,
             searches=tuple(sorted(searches, key=lambda item: item.name)),
             explicit_ids=explicit,
             known_versions=tuple(sorted(known_versions)),
@@ -1118,6 +1175,8 @@ def _author_covered_through(value: Any) -> str | None:
 def _search_pages(
     source: SearchSource,
     client: CachedHttpClient,
+    *,
+    pin_backfill_query: bool = False,
 ) -> tuple[list[dict[str, Any]], list[str], bool, bool]:
     _require_newest_first(source.url)
     pages: list[dict[str, Any]] = []
@@ -1132,7 +1191,21 @@ def _search_pages(
             exhausted = True
             break
         _require_newest_first(next_url)
+        if pin_backfill_query and page_number > 1:
+            first = urllib.parse.urlsplit(source.url)
+            following = urllib.parse.urlsplit(next_url)
+            query = urllib.parse.parse_qs(following.query, keep_blank_values=True)
+            if (
+                following.path.rstrip("/") != first.path.rstrip("/")
+                or query.pop("start", []) != [str(len(paged_ids))]
+                or query != urllib.parse.parse_qs(first.query, keep_blank_values=True)
+            ):
+                raise HarvestError(
+                    f"listing backfill {source.name!r} changed its query or skipped results"
+                )
         fetched = client.fetch(next_url)
+        if pin_backfill_query and fetched.final_url != next_url:
+            raise HarvestError(f"listing backfill {source.name!r} redirected to another query")
         parsed = parse_search_page(fetched.text(), url=next_url)
         if parsed.total_results is None:
             raise HarvestError(
@@ -1240,6 +1313,95 @@ def _listing_category_and_mode(url: str) -> tuple[str, str] | None:
     return None if match is None else (match.group(1), match.group(2))
 
 
+def _recover_recent(
+    client: CachedHttpClient, fetched: FetchResult, parsed: _ListingParser, category: str
+) -> tuple[list[ListingBatch], dict[str, Any]]:
+    """Replace a provably short recent page with fully checked daily mailings.
+
+    arXiv slices the recent rows by advertised counts, so the last short
+    heading does not identify which day lost a row. Recheck the whole window.
+    """
+    totals = {int(n) for n in _TOTAL_ENTRIES.findall(" ".join(parsed.all_text))}
+    claimed = sum(total for _, total in parsed.counts.values())
+    visible = {identifier for _, _, identifier in parsed.entries}
+    days = parsed.dates_seen
+    if (
+        not _ARXIV_ARCHIVE.fullmatch(category)
+        or fetched.final_url != fetched.url
+        or not parsed.title
+        or not 1 <= len(days) <= 5
+        or days != sorted(parsed.counts, reverse=True)
+        or not visible
+        or parsed.row_count != len(visible)
+        or len(parsed.entries) != len(visible)
+        or totals != {claimed}
+        or claimed <= len(visible)
+    ):
+        raise ParseError("cannot establish the short recent listing's dates or counts")
+    for day, (shown, total) in parsed.counts.items():
+        actual = sum(d == day and section == "recent" for d, section, _ in parsed.entries)
+        if shown != actual or shown > total:
+            raise ParseError(f"inconsistent recent listing heading for {day}")
+
+    recovered: set[str] = set()
+    batches: list[ListingBatch] = []
+    pages = []
+    for day in days:
+        url = f"https://arxiv.org/catchup/{category}/{day}?abs=False&page=1"
+        daily = client.fetch(url)
+        page = _read_listing(daily.text(), f"{category}:catchup", day)
+        date_label = dt.date.fromisoformat(day).strftime("%a, %d %b %Y")
+        text = _clean_text(" ".join(page.all_text))
+        if (
+            daily.final_url != url
+            or page.title != f"Catchup results for {parsed.title} on {date_label}"
+            or page.dates_seen != [day]
+            or "view page:" in text.lower()
+            or not page.counts
+            or set(map(int, _TOTAL_ENTRIES.findall(text))) != {page.row_count}
+        ):
+            raise ParseError(f"incomplete or mismatched arXiv catchup page: {url}")
+        sections = _listing_batches(page)
+        verified = {b.section: (len(b.ids), len(b.ids)) for b in sections}
+        if page.counts != verified or len(page.entries) != page.row_count:
+            raise ParseError(f"catchup section counts disagree: {url}")
+        for batch in sections:
+            if batch.section in ("new", "cross"):
+                recovered.update(batch.ids)
+        batches.extend(sections)
+        pages.append({
+            "url": url,
+            "contentSha256": daily.content_sha256,
+            "counts": {b.section: len(b.ids) for b in sections},
+        })
+
+    if len(recovered) < claimed or not visible.issubset(recovered):
+        raise ParseError("daily arXiv mailings do not cover the recent listing")
+    return batches, {
+        "claimedRecentCount": claimed,
+        "visibleRecentCount": len(visible),
+        "dailyUniqueNewAndCrossCount": len(recovered),
+        "catchupPages": pages,
+    }
+
+
+def _listing_backfill_query(category: str, start: str, end: str) -> dict[str, str]:
+    return {
+        "advanced": "",
+        "terms-0-operator": "AND",
+        "terms-0-term": category,
+        "terms-0-field": "cross_list_category",
+        "classification-include_cross_list": "include",
+        "date-filter_by": "date_range",
+        "date-from_date": start,
+        "date-to_date": end,
+        "date-date_type": "submitted_date",
+        "abstracts": "hide",
+        "size": "200",
+        "order": "-announced_date_first",
+    }
+
+
 def _validate_listing_backfill_url(
     url: str,
     *,
@@ -1250,7 +1412,7 @@ def _validate_listing_backfill_url(
     """Require an exact, exhaustive public-HTML category/date search.
 
     Active-month arXiv category archives are not available, while ``recent``
-    retains only a bounded number of announcement days.  A manual backfill may
+    retains only a bounded number of announcement days.  A backfill may
     therefore use the public advanced-search page, but only when its visible
     query is pinned to one category, includes cross-lists, and exactly matches
     the declared submitted-date interval.
@@ -1260,38 +1422,23 @@ def _validate_listing_backfill_url(
     if parsed.path.rstrip("/") != "/search/advanced":
         raise ValueError("listing backfills must use the public arXiv advanced-search page")
     query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
-    required = {
-        "terms-0-operator": ["AND"],
-        "terms-0-term": [category],
-        "terms-0-field": ["cross_list_category"],
-        "classification-include_cross_list": ["include"],
-        "date-filter_by": ["date_range"],
-        "date-from_date": [coverage_start],
-        "date-to_date": [coverage_end],
-        "date-date_type": ["submitted_date"],
-        "order": ["-announced_date_first"],
-    }
-    allowed_keys = {*required, "advanced", "abstracts", "size"}
-    unexpected = sorted(set(query) - allowed_keys)
+    required = _listing_backfill_query(category, coverage_start, coverage_end)
+    unexpected = sorted(set(query) - set(required))
     if unexpected:
         raise ValueError(
             "listing-backfill URL contains unsupported query parameters: "
             + ", ".join(unexpected)
         )
     for key, expected in required.items():
-        if query.get(key) != expected:
+        if key != "size" and query.get(key) != [expected]:
             raise ValueError(
-                f"listing-backfill URL must set {key}={expected[0]!r} exactly"
+                f"listing-backfill URL must set {key}={expected!r} exactly"
             )
-    if query.get("advanced") != [""] or query.get("abstracts") != ["hide"]:
-        raise ValueError(
-            "listing-backfill URL must set advanced='' and abstracts='hide' exactly"
-        )
     try:
         page_size = int(query.get("size", [""])[0])
     except ValueError as error:
         raise ValueError("listing-backfill URL requires a positive integer size") from error
-    if page_size <= 0:
+    if page_size <= 0 or len(query["size"]) != 1:
         raise ValueError("listing-backfill URL requires a positive integer size")
 
 
@@ -1300,6 +1447,62 @@ def _latest_expected_weekday(raw: str) -> str:
     while value.weekday() >= 5:
         value -= dt.timedelta(days=1)
     return value.isoformat()
+
+
+def _automatic_listing_backfills(
+    evidence: Mapping[str, Mapping[str, Any]],
+    configured: Sequence[ListingBackfillSource],
+    *,
+    start: str,
+    end: str,
+) -> list[ListingBackfillSource]:
+    """Plan exact historical gaps up to, but never in lieu of, a live update."""
+
+    result = []
+    first = dt.date.fromisoformat(start)
+    day = dt.timedelta(days=1)
+    for category, details in sorted(evidence.items()):
+        if not _ARXIV_ARCHIVE.fullmatch(category):
+            raise HarvestError(f"invalid listing category: {category!r}")
+        # Manual intervals remain mandatory and will be exhausted first. Only
+        # reserve their dates for planning, never add them to the evidence here.
+        spans = [(date, date) for date in details["dates"]]
+        spans.extend(
+            (item.coverage_start, item.coverage_end)
+            for item in configured
+            if item.category == category
+        )
+        cursor = first
+        for begin, through in sorted(spans):
+            if begin > end:
+                break
+            date = dt.date.fromisoformat(begin)
+            if cursor < date:
+                # Always cover the leading overlap, including a weekend.
+                # A normal Friday-to-Monday break inside a complete live
+                # listing does not indicate missing announcement days.
+                weekdays_missing = any(
+                    (cursor + offset * day).weekday() < 5
+                    for offset in range((date - cursor).days)
+                )
+                if cursor == first or weekdays_missing:
+                    left, right = cursor.isoformat(), (date - day).isoformat()
+                    query = urllib.parse.urlencode(
+                        _listing_backfill_query(category, left, right)
+                    )
+                    result.append(
+                        ListingBackfillSource(
+                            name=f"{category}:backfill:{left}..{right}",
+                            url="https://arxiv.org/search/advanced?" + query,
+                            category=category,
+                            coverage_start=left,
+                            coverage_end=right,
+                        )
+                    )
+            cursor = max(cursor, dt.date.fromisoformat(through) + day)
+        # No trailing search: only current arXiv listings can establish
+        # that the newest expected announcement has actually appeared.
+    return result
 
 
 def harvest(
@@ -1325,6 +1528,7 @@ def harvest(
                 known_versions[identifier] = max(
                     known_versions.get(identifier, 0), max(observed_versions)
                 )
+    bound_coverage = None
     ledger_plan = None
     if ledger is not None and run_id is not None:
         bound_coverage = ledger.planned_coverage(run_id)
@@ -1363,10 +1567,41 @@ def harvest(
     reasons: dict[str, set[str]] = {}
     listing_evidence: dict[str, dict[str, Any]] = {}
 
+    citation_discovery = None
+    if config.inspire_citations:
+        if ledger is None or run_id is None or bound_coverage is None:
+            raise HarvestError("INSPIRE discovery requires a ledger run with bound coverage")
+        saved = ledger.get_cursor("search", inspire.SOURCE)
+        frontier = _frontier_from_cursor(saved)
+        if saved is not None and not frontier:
+            raise HarvestError("empty INSPIRE cursor cannot establish prior coverage")
+        try:
+            citation_discovery = inspire.discover(
+                frontier, user_agent=client.user_agent, retries=client.retries
+            )
+        except ValueError as error:
+            raise HarvestError(f"INSPIRE discovery failed: {error}") from error
+        ledger.record_listing_batch(
+            run_id=run_id, source=inspire.SOURCE, batch_key="newest-before-cursor",
+            ids=citation_discovery["newIds"],
+            payload=canonical_json(citation_discovery).encode("utf-8"),
+        )
+        for identifier in citation_discovery["newIds"]:
+            _candidate_reason_add(reasons, identifier, inspire.SOURCE)
+
     for source in config.listings:
         fetched = client.fetch(source.url)
-        batches = parse_listing_page(fetched.text(), source=source.name)
         category_mode = _listing_category_and_mode(source.url)
+        parsed = _read_listing(fetched.text(), source.name)
+        reconciliation = None
+        try:
+            batches = _listing_batches(parsed)
+        except ParseError:
+            if not category_mode or category_mode[1] != "recent":
+                raise
+            batches, reconciliation = _recover_recent(
+                client, fetched, parsed, category_mode[0]
+            )
         if category_mode:
             category, mode = category_mode
             evidence = listing_evidence.setdefault(
@@ -1375,6 +1610,9 @@ def harvest(
             evidence["dates"].update(batch.announcement_date for batch in batches)
             evidence["sources"].add(source.name)
             evidence["modes"].add(mode)
+            if reconciliation:
+                evidence["modes"].add("catchup")
+                evidence["sources"].add(f"{category}:catchup")
         rendered_batches = []
         for batch in batches:
             batch_evidence = batch.as_json()
@@ -1402,8 +1640,7 @@ def harvest(
                 rendered["replayed"] = result["replayed"]
             rendered_batches.append(rendered)
             for identifier in batch.ids:
-                # Replacements are explicitly separated on /new, but /recent
-                # folds them into ordinary dated groups.  Hydrate only the
+                # /new and /catchup distinguish replacements. Hydrate only the
                 # bounded intersection with the known catalog so an
                 # overlapping recovery run cannot miss yesterday's revision.
                 known = known_papers.get(identifier, {})
@@ -1411,7 +1648,7 @@ def harvest(
                     _candidate_reason_add(
                         reasons,
                         identifier,
-                        f"known-listing:{source.name}:{batch.section}",
+                        f"known-listing:{batch.source}:{batch.section}",
                     )
         listing_output.append(
             {
@@ -1422,10 +1659,18 @@ def harvest(
                 "contentSha256": fetched.content_sha256,
                 "cacheStatus": fetched.cache_status,
                 "batches": rendered_batches,
+                **({"reconciliation": reconciliation} if reconciliation else {}),
             }
         )
 
-    for source in config.listing_backfills:
+    backfills = list(config.listing_backfills)
+    if config.auto_listing_backfills and ledger_plan is not None:
+        backfills.extend(
+            _automatic_listing_backfills(
+                listing_evidence, config.listing_backfills, **ledger_plan["coverage"]
+            )
+        )
+    for source in backfills:
         if ledger_plan is not None:
             planned = ledger_plan["coverage"]
             if (
@@ -1445,6 +1690,7 @@ def harvest(
                 exhaustive=True,
             ),
             client,
+            pin_backfill_query=True,
         )
         if not exhausted:
             raise HarvestError(
@@ -1508,6 +1754,7 @@ def harvest(
                 "url": source.url,
                 "category": source.category,
                 "mode": "backfill",
+                "automatic": source not in config.listing_backfills,
                 "coverageStart": source.coverage_start,
                 "coverageEnd": source.coverage_end,
                 "contentSha256": sha256_bytes(
@@ -1903,6 +2150,16 @@ def harvest(
     # mark coverage lanes only after every requested page parsed and every
     # candidate hydrated successfully.
     if ledger is not None and run_id is not None:
+        if citation_discovery is not None:
+            ledger.stage_cursor(
+                run_id=run_id, lane="search", key=inspire.SOURCE,
+                value={"frontier": citation_discovery["nextFrontier"]},
+            )
+            ledger.set_lane(
+                run_id, "citation_discovery",
+                "completed" if citation_discovery["newIds"] else "no_change",
+                citation_discovery,
+            )
         for name, value in staged_search_cursors:
             ledger.stage_cursor(run_id=run_id, lane="search", key=name, value=value)
         for author, value in staged_author_cursors:
@@ -1974,6 +2231,8 @@ def harvest(
         "searches": search_output,
         "candidates": observed,
     }
+    if citation_discovery is not None:
+        stable_payload["inspire"] = citation_discovery
     # cacheStatus/replayed are useful operational metrics but do not participate
     # in the semantic digest.
     semantic = json.loads(canonical_json(stable_payload))
