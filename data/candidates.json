@@ -45,6 +45,15 @@
       "title": "Photon-Mediated Axino-Bino Scattering Process for the LZ High-Energy Recoil Event",
       "reason": "The paper gives both a virial-halo endothermic benchmark and a boosted-flux benchmark; choosing between the endothermic and boosted primary islands requires human judgment.",
       "sourceUrl": "https://arxiv.org/abs/2611.26274v1"
+    },
+    {
+      "arxivId": "2609.15118",
+      "version": 2,
+      "metadataSha256": "119e8c5fbd2540aab263ade034e31b7a7127058ca9c913163c3e916fede80abc",
+      "status": "ambiguous",
+      "title": "Did LZ see modified cosmology?",
+      "reason": "The retitled v2 benchmarks one integrated LZ event with both up- and down-scattering, without a recoil-energy fit. Review the v1 summary describing an endothermic fit and the primary island before switching versions.",
+      "sourceUrl": "https://arxiv.org/abs/2609.15118v2"
     }
   ]
 }

@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "runId": "bb810408-3693-4b93-90af-346d20142e7e",
+  "runAt": "2026-12-27T16:53:13Z",
+  "scanWindow": {
+    "previousSuccessfulScan": "2026-12-14T13:48:18Z",
+    "overlapStart": "2026-12-12",
+    "coverageEnd": "2026-12-25",
+    "coverageComplete": true,
+    "note": "Five historical searches cover December 12–20. The December 21–25 hep-th listing was incomplete, so all five dated arXiv archives supplied the new, cross-listed and replacement records."
+  },
+  "discovery": {
+    "inspire": {
+      "frontierReachedAtRank": 12,
+      "newIds": [
+        "2612.41196",
+        "2612.39021",
+        "2612.40034",
+        "2612.31732",
+        "2612.28640",
+        "2612.27371",
+        "2612.27388",
+        "2612.25030",
+        "2612.25332",
+        "2612.25333",
+        "2612.20619"
+      ],
+      "nextFrontier": [
+        "2612.41196",
+        "2612.39021",
+        "2612.40034",
+        "2612.31732",
+        "2612.28640",
+        "2612.27371",
+        "2612.27388",
+        "2612.25030",
+        "2612.25332",
+        "2612.25333"
+      ],
+      "pageSize": 100,
+      "pages": [
+        {
+          "count": 100,
+          "sha256": "4eec64e75745eb633cc2d6748b8e470820457e600d7dce82a03fa618e20856b3",
+          "url": "https://inspirehep.net/api/literature?q=refersto%3Arecid%3A3199115&sort=mostrecent&size=100&page=1&fields=arxiv_eprints"
+        }
+      ],
+      "total": 197
+    },
+    "listings": [
+      {
+        "name": "astro-ph.CO:new",
+        "url": "https://arxiv.org/list/astro-ph.CO/new?skip=0&show=2000",
+        "contentSha256": "1661df9a85f740d5cd3b0f2d05e87bfbf9f6c2a19b0a4cb812ac0faab028f126",
+        "records": 28
+      },
+      {
+        "name": "astro-ph.CO:recent",
+        "url": "https://arxiv.org/list/astro-ph.CO/recent?skip=0&show=2000",
+        "contentSha256": "f3a0a24d4519cf2fa642ea61464c24c9cd48962fe3a7eea46f4655ab2320a8c7",
+        "records": 138
+      },
+      {
+        "name": "astro-ph.HE:new",
+        "url": "https://arxiv.org/list/astro-ph.HE/new?skip=0&show=2000",
+        "contentSha256": "a79bd817a4fd488186bbf0e083c51eb6bacebcfc1908ff5a3151b0225b288e8c",
+        "records": 27
+      },
+      {
+        "name": "astro-ph.HE:recent",
+        "url": "https://arxiv.org/list/astro-ph.HE/recent?skip=0&show=2000",
+        "contentSha256": "4f0f27172a930334e18c1ec11f9925e4395c25cff8ab6c234bd95eff8d5929e6",
+        "records": 163
+      },
+      {
+        "name": "hep-ex:new",
+        "url": "https://arxiv.org/list/hep-ex/new?skip=0&show=2000",
+        "contentSha256": "2602313d67ee865e5f8acd55f7e974e4ee6422f10722f039b8003c6f4ad54baa",
+        "records": 16
+      },
+      {
+        "name": "hep-ex:recent",
+        "url": "https://arxiv.org/list/hep-ex/recent?skip=0&show=2000",
+        "contentSha256": "3df2056406eb622446ff3b1718269748a4e15064a131c85b5aa3a08229cda2ef",
+        "records": 108
+      },
+      {
+        "name": "hep-ph:new",
+        "url": "https://arxiv.org/list/hep-ph/new?skip=0&show=2000",
+        "contentSha256": "8b56c099aad769089e7cb6a9c7204d4dd6f7f5d3af3f100b84d100789fcbe2ee",
+        "records": 66
+      },
+      {
+        "name": "hep-ph:recent",
+        "url": "https://arxiv.org/list/hep-ph/recent?skip=0&show=2000",
+        "contentSha256": "a08affcb6120d74d6ea497b9d9d5fa12a1a417deb037700ef19a945f4eb00604",
+        "records": 358
+      },
+      {
+        "name": "hep-th:new",
+        "url": "https://arxiv.org/list/hep-th/new?skip=0&show=2000",
+        "contentSha256": "33d5e593d69bb1dc678d863bcc6e4027188a679979375b7ab4084a3508262bbc",
+        "records": 114
+      },
+      {
+        "name": "hep-th:recent",
+        "url": "https://arxiv.org/list/hep-th/recent?skip=0&show=2000",
+        "contentSha256": "9335d55d74055b67e3c5e324b00ee23b8a11f23fac68cedd95dffa9b40d0c206",
+        "records": 670
+      }
+    ],
+    "recovery": {
+      "name": "hep-th:recent",
+      "catchupPages": [
+        {
+          "contentSha256": "4495f664b5d03df6c62190ecdf185f4877ada02e502459cfb41209d86f03c7d0",
+          "counts": {
+            "cross": 33,
+            "new": 49,
+            "replacement": 34
+          },
+          "url": "https://arxiv.org/catchup/hep-th/2026-12-25?abs=False&page=1"
+        },
+        {
+          "contentSha256": "5280289496a3b01e773097dc11d67befc13e1c16e07875e452d11dfb85c515b9",
+          "counts": {
+            "cross": 38,
+            "new": 52,
+            "replacement": 38
+          },
+          "url": "https://arxiv.org/catchup/hep-th/2026-12-24?abs=False&page=1"
+        },
+        {
+          "contentSha256": "b1f69a02197ae6a5900dfe85f1f419682a9a5a53ad0508e4886312f0acd069f8",
+          "counts": {
+            "cross": 25,
+            "new": 67,
+            "replacement": 46
+          },
+          "url": "https://arxiv.org/catchup/hep-th/2026-12-23?abs=False&page=1"
+        },
+        {
+          "contentSha256": "44f016d6a3d8f18303112236f18dd864d9581769238645cdf655693d775a72e3",
+          "counts": {
+            "cross": 37,
+            "new": 65,
+            "replacement": 88
+          },
+          "url": "https://arxiv.org/catchup/hep-th/2026-12-22?abs=False&page=1"
+        },
+        {
+          "contentSha256": "e8c4d980be9893008b2cabeb0f9df18029ca36a0516c074e313da6958cfada08",
+          "counts": {
+            "cross": 31,
+            "new": 34,
+            "replacement": 33
+          },
+          "url": "https://arxiv.org/catchup/hep-th/2026-12-21?abs=False&page=1"
+        }
+      ],
+      "claimedRecentCount": 423,
+      "dailyUniqueNewAndCrossCount": 425,
+      "visibleRecentCount": 422
+    },
+    "historicalSearches": [
+      {
+        "category": "astro-ph.CO",
+        "start": "2026-12-12",
+        "end": "2026-12-20",
+        "pages": [
+          {
+            "page": 1,
+            "count": 104,
+            "idsSha256": "af879bdd05577d7ade4ec1597367ba8b654eaee018dfc2e4c40099e3314b0b4f"
+          }
+        ]
+      },
+      {
+        "category": "astro-ph.HE",
+        "start": "2026-12-12",
+        "end": "2026-12-20",
+        "pages": [
+          {
+            "page": 1,
+            "count": 135,
+            "idsSha256": "424ce2a9c333a2383e4b2a60a5733447b090e4403918acd4098815a6da2bdcb4"
+          }
+        ]
+      },
+      {
+        "category": "hep-ex",
+        "start": "2026-12-12",
+        "end": "2026-12-20",
+        "pages": [
+          {
+            "page": 1,
+            "count": 128,
+            "idsSha256": "6f723197b9fecde142840d999ddd2dcaf6fa02f67bba64486e06bae9ece82e0f"
+          }
+        ]
+      },
+      {
+        "category": "hep-ph",
+        "start": "2026-12-12",
+        "end": "2026-12-20",
+        "pages": [
+          {
+            "page": 1,
+            "count": 170,
+            "idsSha256": "d18d393ca5ef58b90e0f4a0dc5b9fd7de14ed08763e5431151fddaeeb26dbb22"
+          }
+        ]
+      },
+      {
+        "category": "hep-th",
+        "start": "2026-12-12",
+        "end": "2026-12-20",
+        "pages": [
+          {
+            "page": 1,
+            "count": 200,
+            "idsSha256": "a8352291d693fcbb544826ba089efd4914894cb41666857346f21147e894a4b5"
+          },
+          {
+            "page": 2,
+            "count": 77,
+            "idsSha256": "dd04cf9a972d78a4b04c0a6517f5102bcc2463504a7bb312c366c07d2cb051ca"
+          }
+        ]
+      }
+    ],
+    "targetedSearches": [
+      "all:248-keV",
+      "all:2609.02823",
+      "all:LUX-ZEPLIN",
+      "all:LZ",
+      "all:LZ-event",
+      "all:LZ230616",
+      "all:high-energy-nuclear-recoil",
+      "all:official-title",
+      "all:one-event-observed-at-LZ",
+      "all:xenon-recoil",
+      "all:xenon-recoils"
+    ],
+    "rotatingAuthorSearches": [
+      "author-catchup:Chattaraj, Ayan",
+      "author-catchup:Heerak Banerjee",
+      "author-catchup:Hofheinz, Clara",
+      "author-catchup:Hong-Hao Zhang",
+      "author-catchup:Jeong Han Kim",
+      "author-catchup:Ji-Heng Guo",
+      "author-catchup:Jialiang Shao",
+      "author-catchup:Ke-Lin Li"
+    ],
+    "screenedVersions": 33,
+    "semanticSha256": "e0a838960c14af3a6dbe366b2f0ff0d93000379e03d3079f71a6ff06b38733dd"
+  },
+  "added": [
+    {
+      "id": "2612.20619",
+      "version": 1,
+      "layoutRank": 155,
+      "primaryIsland": "electroweak",
+      "contribution": "other",
+      "assessment": "Tests inert-doublet upscattering against the requirements for a strong electroweak phase transition. The incompatibility in the scan is a theoretical consistency test.",
+      "url": "https://arxiv.org/abs/2612.20619v1"
+    },
+    {
+      "id": "2612.25030",
+      "version": 1,
+      "layoutRank": 156,
+      "primaryIsland": "comparisons",
+      "contribution": "other",
+      "assessment": "Reconstructs the event in S1 and S2 and checks detector efficiency. The splitting fit illustrates the detector systematic.",
+      "url": "https://arxiv.org/abs/2612.25030v1"
+    },
+    {
+      "id": "2612.25332",
+      "version": 1,
+      "layoutRank": 157,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate-and-bound",
+      "assessment": "Tests pseudo-Dirac upscattering at 248 keV and independently recasts the LZ rate limit for heavy dark matter in Appendix B.",
+      "url": "https://arxiv.org/abs/2612.25332v1"
+    },
+    {
+      "id": "2612.25333",
+      "version": 1,
+      "layoutRank": 158,
+      "primaryIsland": "endothermic",
+      "contribution": "other",
+      "assessment": "Tests nuclear cancellation in tungsten for an LZ-normalized upscattering benchmark without deriving a CRESST exclusion.",
+      "url": "https://arxiv.org/abs/2612.25333v1"
+    },
+    {
+      "id": "2612.27388",
+      "version": 1,
+      "layoutRank": 159,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Develops a dark-photon upscattering interpretation tied to neutrino masses and applies existing terrestrial and solar limits.",
+      "url": "https://arxiv.org/abs/2612.27388v1"
+    },
+    {
+      "id": "2612.28640",
+      "version": 1,
+      "layoutRank": 160,
+      "primaryIsland": "electroweak",
+      "contribution": "candidate",
+      "assessment": "Develops the cosmology of the heavy Higgsino interpretation over the LZ-selected mass band in Figures 2 and 3, adopting an existing recoil fit.",
+      "url": "https://arxiv.org/abs/2612.28640v1"
+    },
+    {
+      "id": "2612.31732",
+      "version": 1,
+      "layoutRank": 161,
+      "primaryIsland": "endothermic",
+      "contribution": "other",
+      "assessment": "Computes the velocity integral for a 248 keV endothermic recoil in Section 10. The gamma-ray limits concern a separate analysis.",
+      "url": "https://arxiv.org/abs/2612.31732v1"
+    },
+    {
+      "id": "2612.39021",
+      "version": 1,
+      "layoutRank": 162,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Proposes a split pseudo-Goldstone upscattering mechanism for LZ in Section III.3 and leaves a quantitative fit open.",
+      "url": "https://arxiv.org/abs/2612.39021v1"
+    },
+    {
+      "id": "2612.40034",
+      "version": 1,
+      "layoutRank": 163,
+      "primaryIsland": "exothermic",
+      "contribution": "candidate-and-bound",
+      "assessment": "Develops two-fermion downscattering and derives a joint 90% confidence test from LZ search and sideband counts.",
+      "url": "https://arxiv.org/abs/2612.40034v1"
+    },
+    {
+      "id": "2612.41196",
+      "version": 1,
+      "layoutRank": 164,
+      "primaryIsland": "exothermic",
+      "contribution": "candidate-and-bound",
+      "assessment": "Develops scalar downscattering and translates the empty LZ sideband into a model-specific recoil yield limit in Eq. 39. Three-photon decay limits give an additional approximate bound.",
+      "url": "https://arxiv.org/abs/2612.41196v1"
+    }
+  ],
+  "revised": [
+    {
+      "id": "2609.02608",
+      "version": 3,
+      "layoutRank": 8,
+      "primaryIsland": "endothermic",
+      "contribution": "candidate",
+      "assessment": "Retains the pseudo-Dirac upscattering interpretation and identifies IceCube tension for its thermal Higgsino example.",
+      "url": "https://arxiv.org/abs/2609.02608v3",
+      "previousVersion": 2
+    },
+    {
+      "id": "2609.04144",
+      "version": 3,
+      "layoutRank": 13,
+      "primaryIsland": "electroweak",
+      "contribution": "candidate",
+      "assessment": "Retains the coupled electroweak multiplet interpretation and tests it against solar capture and elastic limits.",
+      "url": "https://arxiv.org/abs/2609.04144v3",
+      "previousVersion": 2
+    },
+    {
+      "id": "2609.07451",
+      "version": 3,
+      "layoutRank": 34,
+      "primaryIsland": "electroweak",
+      "contribution": "candidate",
+      "assessment": "Retains the mixed scalar doublet interpretation and applies the existing IceCube constraint on solar annihilation.",
+      "url": "https://arxiv.org/abs/2609.07451v3",
+      "previousVersion": 2
+    }
+  ],
+  "ambiguous": [
+    {
+      "arxivId": "2609.15118",
+      "version": 2,
+      "metadataSha256": "119e8c5fbd2540aab263ade034e31b7a7127058ca9c913163c3e916fede80abc",
+      "status": "ambiguous",
+      "title": "Did LZ see modified cosmology?",
+      "reason": "The retitled v2 benchmarks one integrated LZ event with both up- and down-scattering, without a recoil-energy fit. Review the v1 summary describing an endothermic fit and the primary island before switching versions.",
+      "sourceUrl": "https://arxiv.org/abs/2609.15118v2"
+    }
+  ],
+  "excluded": {
+    "count": 19,
+    "ids": [
+      "2606.25139v3",
+      "2608.05377v2",
+      "2610.38531v2",
+      "2611.09106v3",
+      "2612.02502v2",
+      "2612.20719v1",
+      "2612.21610v1",
+      "2612.21851v1",
+      "2612.22709v1",
+      "2612.23187v1",
+      "2612.26109v1",
+      "2612.26183v1",
+      "2612.27135v1",
+      "2612.27371v1",
+      "2612.27438v1",
+      "2612.30029v1",
+      "2612.31490v1",
+      "2612.33087v1",
+      "2612.40210v1"
+    ],
+    "reasons": {
+      "2606.25139": "Engineering benchmark for AI agents designing buildings.",
+      "2608.05377": "Early QCD studies at the Electron-Ion Collider.",
+      "2610.38531": "Inelastic thermal decoupling and leptogenesis in the early Universe, with no LZ event analysis.",
+      "2611.09106": "Low-mass Migdal limits from a different LZ search with 4.2 tonne-years.",
+      "2612.02502": "Mentions LZ only in the introduction to an inflationary vector-production study.",
+      "2612.20719": "Counting convex polygons in discrete geometry.",
+      "2612.21610": "Porous medium equations. LZ is a bibliography key for Lou and Zhou.",
+      "2612.21851": "Compares solar capture to conventional LZ and PICO limits using the earlier LZ search.",
+      "2612.22709": "Uses electromagnetic energy deposits for a gravitational-wave search.",
+      "2612.23187": "Uses abundance-rescaled direct detection limits in a phase-transition scan without analyzing the high recoil.",
+      "2612.26109": "Fusion categories in mathematics. LZ is a citation key.",
+      "2612.26183": "Vascular segmentation of medical images.",
+      "2612.27135": "Spin inference from muon collider recoil masses.",
+      "2612.27371": "Analyzes MARVEL neutron events. LZ appears only in an introductory footnote.",
+      "2612.27438": "Lempel–Ziv complexity in neural simulations.",
+      "2612.30029": "Electron kinematics for axion-like particles at FCC-ee.",
+      "2612.31490": "Low-threshold single-electron modulation forecasts for sub-GeV masses.",
+      "2612.33087": "Whole-slide pathology image classification.",
+      "2612.40210": "Korean financial AI benchmarks."
+    }
+  },
+  "citationReconciliation": {
+    "coverageComplete": true,
+    "publicEdgeCount": 5271,
+    "missingSnapshotIds": [],
+    "staleSnapshotIds": [],
+    "evidence": [
+      {
+        "id": "2609.02608",
+        "version": 3,
+        "mappedReferences": 31,
+        "sourceUrl": "https://arxiv.org/html/2609.02608v3",
+        "refsSha256": "ed2c4e2220f9f906f121fa36632ba7746950358432d6ec18c1d32a748fc5ecc4"
+      },
+      {
+        "id": "2609.04144",
+        "version": 3,
+        "mappedReferences": 21,
+        "sourceUrl": "https://arxiv.org/html/2609.04144v3",
+        "refsSha256": "ca88e5ebc5b6063615c503860ce975280cb2971d43184f3233af30439326266a"
+      },
+      {
+        "id": "2609.07451",
+        "version": 3,
+        "mappedReferences": 27,
+        "sourceUrl": "https://arxiv.org/html/2609.07451v3",
+        "refsSha256": "e3524c276c22354dc5249f785e1d3f6f2abef6927c7ca902fe0de1b29082a25c"
+      },
+      {
+        "id": "2612.20619",
+        "version": 1,
+        "mappedReferences": 2,
+        "sourceUrl": "https://arxiv.org/html/2612.20619v1",
+        "refsSha256": "77931bd30b69332551e216400d747d6849d2af44e1f3d762e854080af2fa1f13"
+      },
+      {
+        "id": "2612.25030",
+        "version": 1,
+        "mappedReferences": 10,
+        "sourceUrl": "https://arxiv.org/html/2612.25030v1",
+        "refsSha256": "dc7ae73c2cd226dee59c4951e38cabca6835ddf897d987e4bac4029c045e027d"
+      },
+      {
+        "id": "2612.25332",
+        "version": 1,
+        "mappedReferences": 2,
+        "sourceUrl": "https://arxiv.org/html/2612.25332v1",
+        "refsSha256": "919693f546ba2fb32d29353a2a2ccce5057c7894b06159457226a2dc16d56ce5"
+      },
+      {
+        "id": "2612.25333",
+        "version": 1,
+        "mappedReferences": 8,
+        "sourceUrl": "https://arxiv.org/html/2612.25333v1",
+        "refsSha256": "5a438cfa8fc908a75067b9258ec1ba4c2aa03a9f2fb6104cb14157b79235efb8"
+      },
+      {
+        "id": "2612.27388",
+        "version": 1,
+        "mappedReferences": 131,
+        "sourceUrl": "https://arxiv.org/html/2612.27388v1",
+        "refsSha256": "85b515ee4e9a8783977961c17f861838b8a5529eb63221061769287ccc6fd285"
+      },
+      {
+        "id": "2612.28640",
+        "version": 1,
+        "mappedReferences": 33,
+        "sourceUrl": "https://arxiv.org/html/2612.28640v1",
+        "refsSha256": "985753e09ad11546109ca33728ca93356e21e0141e2bde06b79418604b91f93a"
+      },
+      {
+        "id": "2612.31732",
+        "version": 1,
+        "mappedReferences": 2,
+        "sourceUrl": "https://arxiv.org/html/2612.31732v1",
+        "refsSha256": "65f955800b513471868bb852b620e4b4f54f24714fb546629fdc3b3f4d000418"
+      },
+      {
+        "id": "2612.39021",
+        "version": 1,
+        "mappedReferences": 1,
+        "sourceUrl": "https://arxiv.org/html/2612.39021v1",
+        "refsSha256": "41190b19a2d85414214463623dcb6567ff537b63d98c186d955bf7eebf5d4b4b"
+      },
+      {
+        "id": "2612.40034",
+        "version": 1,
+        "mappedReferences": 121,
+        "sourceUrl": "https://arxiv.org/html/2612.40034v1",
+        "refsSha256": "4b8a3caa00d09b5e6c59ce39b5f1e76a98ca5b26ad064242196c845545d955c4"
+      },
+      {
+        "id": "2612.41196",
+        "version": 1,
+        "mappedReferences": 26,
+        "sourceUrl": "https://arxiv.org/html/2612.41196v1",
+        "refsSha256": "7b0dd4166889e7318e42114da0095164b8b609af313580d3137807468ae1c545"
+      }
+    ],
+    "referenceBundleSha256": "0f7798ad0fce1d4a667cfc32132008e76ddbee00f61e51d6fd8ab9dfd12dad9d",
+    "pinnedVersions": [
+      {
+        "id": "2609.06640",
+        "publishedVersion": 1,
+        "queuedVersion": 2,
+        "mappedReferences": 19,
+        "sourceUrl": "https://arxiv.org/html/2609.06640v1",
+        "refsSha256": "e51bbc6a3c7632e568a512c8c017bad17a3a07af881fb0c4c5c469f3af9a1117"
+      },
+      {
+        "id": "2609.15118",
+        "publishedVersion": 1,
+        "queuedVersion": 2,
+        "mappedReferences": 27,
+        "sourceUrl": "https://arxiv.org/html/2609.15118v1",
+        "refsSha256": "08d78cfa8b33b699761afc28dcd67ad03b89bafbc68a8feb3fd91b5511680d04"
+      }
+    ],
+    "note": "The public graph uses the exact catalog versions. Older snapshots remain in use for both papers with queued revisions."
+  },
+  "changes": {
+    "addedPaperIds": [
+      "2612.20619",
+      "2612.25030",
+      "2612.25332",
+      "2612.25333",
+      "2612.27388",
+      "2612.28640",
+      "2612.31732",
+      "2612.39021",
+      "2612.40034",
+      "2612.41196"
+    ],
+    "revisedPaperIds": [
+      "2609.02608",
+      "2609.04144",
+      "2609.07451"
+    ],
+    "candidateLogIds": [
+      "2609.15118"
+    ],
+    "addedCitationEdges": 363,
+    "removedCitationEdges": 0,
+    "paperCount": 165
+  },
+  "validation": {
+    "catalogValidator": "165 papers and 9 islands",
+    "generatedArtifacts": "Verified catalog index and both map layouts",
+    "tests": "144 Python and 66 JavaScript tests passed",
+    "staticChecks": "Type checking and lint passed",
+    "export": "Validated all 165 paper pages and sitemap entries",
+    "ledger": "All required source checks passed for December 12–25. No missing references."
+  }
+}
